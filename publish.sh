@@ -2,8 +2,9 @@
 # ---------------------------------------------------------------
 # publish.sh — 把站点内容同步到公开仓并部署
 #
-#   ./publish.sh                    用默认提交信息
+#   ./publish.sh                    用默认提交信息（会先列出改动并等你确认）
 #   ./publish.sh "改了首页文案"      自定义提交信息
+#   ./publish.sh "改了首页文案" --yes  跳过确认，直接推送（由你明确同意后使用）
 #
 # 流程：同步文件 → 补 noindex → 提交 → 推送 → 等构建 → 验证访问
 # ---------------------------------------------------------------
@@ -12,6 +13,8 @@ set -uo pipefail
 SRC="$(cd "$(dirname "$0")" && pwd)"
 PUB="$SRC/.publish"
 MSG="${1:-更新：$(date '+%Y-%m-%d %H:%M')}"
+ASSUME_YES=0
+[ "${2:-}" = "--yes" ] && ASSUME_YES=1
 
 RED=$'\033[31m'; GREEN=$'\033[32m'; YELLOW=$'\033[33m'
 CYAN=$'\033[36m'; BOLD=$'\033[1m'; RESET=$'\033[0m'
@@ -49,16 +52,33 @@ while IFS= read -r f; do
 done < <(find "$PUB" -name '*.html' -not -path '*/.git/*')
 [ "$added" -gt 0 ] && ok "为 $added 个页面补上 noindex"
 
-# ---------- 4. 提交 ----------
-if git -C "$PUB" diff --quiet && git -C "$PUB" diff --cached --quiet \
-   && [ -z "$(git -C "$PUB" ls-files --others --exclude-standard)" ]; then
+# ---------- 4. 确认后提交 ----------
+git -C "$PUB" add -A
+if git -C "$PUB" diff --cached --quiet; then
   warn "内容没有变化，跳过提交"
   exit 0
 fi
 
-info "提交改动…"
-git -C "$PUB" add -A
 changed=$(git -C "$PUB" diff --cached --name-only | wc -l | tr -d ' ')
+
+# 未加 --yes 时，先列出改动并等待人工确认，避免误推
+if [ "$ASSUME_YES" != "1" ]; then
+  echo
+  printf '%s待推送到 GitHub 的文件（%s 个）：%s\n' "$BOLD" "$changed" "$RESET"
+  git -C "$PUB" diff --cached --stat | sed 's/^/  /'
+  echo
+  printf '%s提交信息：%s%s\n' "$BOLD" "$RESET" "$MSG"
+  printf '\n确认推送？（y/N）'
+  read -r ans
+  case "$ans" in
+    y|Y|yes|YES) ;;
+    *) git -C "$PUB" reset -q
+       warn "已取消，未提交也未推送"
+       exit 0 ;;
+  esac
+fi
+
+info "提交改动…"
 git -C "$PUB" commit -q -m "$MSG" || { err "提交失败"; exit 1; }
 ok "已提交 $changed 个文件：$MSG"
 
