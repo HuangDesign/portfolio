@@ -1,6 +1,21 @@
-# 作品集网页版 · 部署说明（GitHub Pages）
+# 黄红艺 · 作品集
 
-你的作品集已经从一个 62 页、17.9MB 的 PDF，拆成了 **一个可导航的网页作品集**，共 7 个页面，图片全部压缩为 webp（总大小约 6.7MB，秒开）。
+AI 产品设计师作品集，纯静态站点（HTML / CSS / JS），通过 GitHub Pages 托管。
+
+| 项目 | 地址 |
+|---|---|
+| 线上站点 | https://huangdesign.github.io/portfolio-site/ |
+| 源码仓库（私有） | `HuangDesign/portfolio` |
+| 发布仓库（公开） | `HuangDesign/portfolio-site` |
+| 协作约定 | [AGENTS.md](AGENTS.md) |
+
+日常操作：`./publish.sh "说明"` 发布更新，`./toggle.sh on|off` 开关站点访问。
+
+---
+
+## 关于这份作品集
+
+由一份 62 页、17.9MB 的 PDF 重构而成：拆成 7 个可导航页面，图片全部转为 webp（约 6.7MB），首屏秒开。
 
 ## 一、目录结构
 
@@ -25,25 +40,34 @@ portfolio-site/
 ├── about-method/index.html         ← 项目6：方法论与影响力
 ├── assets/img/answer-*.webp        ← Answer 案例流程图与封面
 ├── assets/product/answer-work/     ← Answer 真实产品界面截图
-└── 部署说明.md                      ← 本文件
+└── README.md                        ← 本文件
 ```
 
-## 二、发布到 GitHub Pages（3 分钟，免费）
+## 二、发布更新
 
-1. 注册 / 登录 [GitHub](https://github.com)。
-2. 点右上角 `+` → **New repository**，仓库名填 `portfolio`（或任意英文名），设为 **Public**，点 Create。
-3. 进入仓库，点 **uploading an existing file**（或「Add file → Upload files」），
-   把 `portfolio-site` 文件夹里的**所有文件原样拖进去**（保持目录结构），点 Commit。
-4. 打开仓库 **Settings → Pages**，在 **Source** 里选 `Deploy from a branch`，分支选 `main`，目录选 `/ (root)`，保存。
-5. 等 1-2 分钟，GitHub 会给你一个网址：
-   `https://你的用户名.github.io/portfolio/`
-6. 打开确认能访问，把这个网址放进简历和作品集链接即可。
+站点已经搭好，日常只需要一条命令：
 
-> 想让网址更短（不带 `/portfolio/`），可以把仓库名直接命名为 `你的用户名.github.io`。
+```bash
+./publish.sh "这次改了什么"
+```
 
-## 三、本地预览（可选）
+脚本会自动完成：同步站点文件到 `.publish/` → 补 `noindex` 标记 → 列出改动并等你确认 → 提交推送 → 等待构建 → 验证访问。
 
-发布前想先在自己电脑看效果：直接**双击 `index.html`** 就能用浏览器打开（纯静态站，无需任何软件）。
+首次搭建时的步骤是：新建公开仓库 `portfolio-site` → **Settings → Pages** → Source 选 `Deploy from a branch`、分支 `main`、目录 `/ (root)` → 保存，等 1-2 分钟生效。
+
+线上地址：`https://huangdesign.github.io/portfolio-site/`
+
+## 三、本地预览
+
+推荐起一个本地服务，这样与线上环境一致：
+
+```bash
+python3 -m http.server 8000
+```
+
+打开 <http://127.0.0.1:8000/> 即可。
+
+也可以直接双击 `index.html`，纯静态站无需任何依赖。
 
 ## 四、如何修改内容
 
@@ -71,6 +95,6 @@ portfolio-site/
 
 ---
 
-### 关于原始 PDF
+### 关于原始素材
 
-你的原始文件 `黄红艺_作品集2026.pdf` 仍保留在工作目录中，网页版只是"另一种更易阅读的呈现方式"，两者内容一致。
+`assets/deck/Answer-安Sir-案例-20页.pdf` 是 Answer 案例的 20 页原始长图，站点没有引用它，仅作归档保留。
