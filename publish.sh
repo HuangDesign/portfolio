@@ -12,6 +12,7 @@ set -uo pipefail
 
 SRC="$(cd "$(dirname "$0")" && pwd)"
 PUB="$SRC/.publish"
+PAGES_REPO="${PAGES_REPO:-HuangDesign/portfolio-site}"
 MSG="${1:-更新：$(date '+%Y-%m-%d %H:%M')}"
 ASSUME_YES=0
 [ "${2:-}" = "--yes" ] && ASSUME_YES=1
@@ -92,14 +93,21 @@ fi
 ok "推送完成"
 
 # ---------- 6. 等待构建 ----------
+# ---------- 6. 是否部署了 Pages ----------
+if ! gh api "repos/$PAGES_REPO/pages" >/dev/null 2>&1; then
+  warn "仓库未启用 GitHub Pages，跳过构建与站点验证"
+  ok "同步完成：改动已推送到 $PAGES_REPO"
+  exit 0
+fi
+
 info "等待 GitHub Pages 构建…"
 for i in $(seq 1 36); do
-  s=$(gh api repos/HuangDesign/portfolio-site/pages/builds/latest --jq '.status' 2>/dev/null)
-  case "$s" in
+  st=$(gh api "repos/$PAGES_REPO/pages/builds/latest" --jq '.status' 2>/dev/null)
+  case "$st" in
     built)   ok "构建完成（第 ${i} 次检查）"; break ;;
     errored) err "构建失败，请到仓库 Settings → Pages 查看日志"; exit 1 ;;
     "")      printf '   第 %d 次：排队中\n' "$i" ;;
-    *)       printf '   第 %d 次：%s\n' "$i" "$s" ;;
+    *)       printf '   第 %d 次：%s\n' "$i" "$st" ;;
   esac
   [ "$i" -eq 36 ] && { warn "等待超时，稍后手动确认"; break; }
   sleep 10
