@@ -94,7 +94,7 @@ ok "推送完成"
 # ---------- 6. 等待构建 ----------
 info "等待 GitHub Pages 构建…"
 for i in $(seq 1 36); do
-  s=$(gh api repos/942852369/portfolio-site/pages/builds/latest --jq '.status' 2>/dev/null)
+  s=$(gh api repos/HuangDesign/portfolio-site/pages/builds/latest --jq '.status' 2>/dev/null)
   case "$s" in
     built)   ok "构建完成（第 ${i} 次检查）"; break ;;
     errored) err "构建失败，请到仓库 Settings → Pages 查看日志"; exit 1 ;;
@@ -106,7 +106,7 @@ for i in $(seq 1 36); do
 done
 
 # ---------- 7. 验证 ----------
-SITE="https://942852369.github.io/portfolio-site/"
+SITE="https://huangdesign.github.io/portfolio-site/"
 info "验证站点…"
 code=$(curl -s -o /dev/null -w '%{http_code}' --max-time 25 "$SITE" 2>/dev/null || echo 000)
 case "$code" in

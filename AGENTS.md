@@ -15,8 +15,8 @@
 
 | 仓库 | 可见性 | 内容 | 更新命令 |
 |---|---|---|---|
-| `942852369/portfolio` | 私有 | 源码母本：含 `部署说明.md`、`assets/deck`、`preview/`、构建脚本、完整历史 | `git add -A && git commit` + `git push` |
-| `942852369/portfolio-site` | 公开 | 发布副本：只含站点文件，供 GitHub Pages 托管 | `./publish.sh "说明"` |
+| `HuangDesign/portfolio` | 私有 | 源码母本：含 `部署说明.md`、`assets/deck`、`preview/`、构建脚本、完整历史 | `git add -A && git commit` + `git push` |
+| `HuangDesign/portfolio-site` | 公开 | 发布副本：只含站点文件，供 GitHub Pages 托管 | `./publish.sh "说明"` |
 
 `./publish.sh` 默认会在推送前列出改动清单并要求输入 `y` 确认；加 `--yes` 才跳过。**只有用户明确同意后才能用 `--yes`。**
 

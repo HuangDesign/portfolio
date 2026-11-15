@@ -13,10 +13,11 @@
 # ---------------------------------------------------------------
 set -uo pipefail
 
-REPO="${REPO:-942852369/portfolio-site}"
+REPO="${REPO:-HuangDesign/portfolio-site}"
 OWNER="${REPO%%/*}"
 NAME="${REPO##*/}"
-SITE="https://${OWNER}.github.io/${NAME}/"
+OWNER_LC=$(printf '%s' "$OWNER" | tr '[:upper:]' '[:lower:]')
+SITE="https://${OWNER_LC}.github.io/${NAME}/"
 MAX_WAIT=36          # 最多检查次数
 INTERVAL=10          # 每次间隔秒数
 PAGES_JSON='{"source":{"branch":"main","path":"/"}}'
