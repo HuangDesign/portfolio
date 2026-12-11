@@ -10,6 +10,34 @@
   <meta property="og:type" content="article">
   <link rel="stylesheet" href="../css/style.css">
   <link rel="stylesheet" href="../css/case.css">
+  <!-- 场景梳理内联样式：避免 case.css 缓存导致卡片失去样式 -->
+  <style>
+  body.case-page .sc-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:0;}
+  body.case-page .sc-card{border:1px solid #e9ecf3;border-radius:14px;background:#fff;overflow:hidden;display:flex;flex-direction:column;}
+  body.case-page .sc-hd{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;padding:14px 16px 10px;}
+  body.case-page .sc-hd>div{display:grid;gap:4px;text-align:right;}
+  body.case-page .sc-hd h3{justify-content:flex-end;}
+  body.case-page .sc-hd p{padding-left:0;margin:0;text-align:right;}
+  body.case-page .sc-hd h3{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;font-size:13.5px;font-weight:600;color:#0a0a0b;margin:0;}
+  body.case-page .sc-hd h3 b{color:#2f4bff;font-weight:600;}
+  body.case-page .sc-no{font-family:"YouSheBiaoTiHei","PingFang SC",sans-serif;font-size:30px;line-height:1;color:rgba(47,75,255,.3);flex:0 0 auto;}
+  body.case-page .sc-hd p{margin:6px 0 0;padding-left:40px;font-size:11.5px;color:#8a8f9c;line-height:1.6;}
+  body.case-page .sc-card>img{width:100%;height:auto;display:block;background:#f7f9ff;}
+  body.case-page .sc-body{padding:14px 16px 18px;display:grid;gap:10px;}
+  body.case-page .sc-emo{display:flex;align-items:center;gap:8px;margin:0;}
+  body.case-page .sc-emo span{font-size:20px;}
+  body.case-page .sc-emo b{font-size:13px;color:#0a0a0b;}
+  body.case-page .sc-quote{font-size:12px;color:#f79a63;line-height:1.7;margin:0;}
+  body.case-page .sc-row{display:grid;gap:2px;}
+  body.case-page .sc-k{font-family:var(--mono);font-size:10px;letter-spacing:.1em;color:#9aa0ab;}
+  body.case-page .sc-k--ans{color:#2f4bff;}
+  body.case-page .sc-k--ux{color:#8a8f9c;}
+  body.case-page .sc-row p{font-size:12px;line-height:1.75;color:#4b4b52;margin:0;}
+  body.case-page .sc-row p b{color:#0a0a0b;font-weight:600;}
+  body.case-page .mood-card{margin-bottom:18px;}
+  @media (max-width:1100px){body.case-page .sc-grid{grid-template-columns:repeat(2,minmax(0,1fr));}}
+  @media (max-width:720px){body.case-page .sc-grid{grid-template-columns:minmax(0,1fr);}}
+  </style>
 </head>
 <body class="case-page">
 
@@ -35,1637 +63,379 @@
   <main>
 
     <!-- ================= HERO ================= -->
-    <section class="case-hero">
+    <section class="project-hero">
       <div class="container">
-        <div class="case-hero__grid">
-          <div>
-            <span class="case-kicker">CASE 01 · AI办公</span>
-            <h1><span class="h1-pre">企业级 Agent 工作伙伴</span><em>华为 Answer 2.0 AI 办公</em></h1>
-            <p class="hero-sub">从「文档生成」到「工作入口」｜产品与设计复盘</p>
-            <p class="hero-role">负责体验设计：信息骨架、状态与交互、反馈闭环；参与需求定位，范围取舍由 PM 决策。</p>
-            <div class="hero-actions">
-              <a class="btn-pill btn-pill--primary" href="#s12">看方案 ↓</a>
-              <a class="btn-pill" href="#s21">看成果 ↓</a>
-              <a class="btn-pill" href="#r03">看目标与策略 ↓</a>
-            </div>
-          </div>
+        <div class="crumb">CASE 01 · AI办公</div>
+        <h1><span class="h1-pre">企业级 Agent 工作伙伴</span><em>华为 Answer 2.0 AI 办公</em></h1>
+        <p class="hero-sub">从「文档生成」到「工作入口」｜产品与设计复盘</p>
+        <p class="lead"><span class="ln">Answer 2.0 是华为内部使用的企业级 Agent 工作伙伴：把材料检索、方案生成、合规校验与结果归档收进同一个入口，试点覆盖 5 个团队、近 1000 人。</span></p>
+
+        <div class="hero-actions">
+          <a class="btn-pill btn-pill--primary" href="#s12">看方案 ↓</a>
+          <a class="btn-pill" href="#s21">看成果 ↓</a>
+          <a class="btn-pill" href="#r03">看目标与策略 ↓</a>
         </div>
 
-          <div class="hero-highlights">
-            <div class="hl-card"><span class="hl-ico"><svg class="hl-svg" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="9" r="3"/><path d="M3 19c.9-3 3.3-4.5 6-4.5S14.1 16 15 19"/><path d="M16 6.5a3 3 0 0 1 0 5.6"/><path d="M17.5 14.8c1.7.6 2.9 2 3.5 4.2"/></svg></span><b>近 1000 <small>人</small></b><span>覆盖用户</span></div>
-            <div class="hl-card"><span class="hl-ico"><svg class="hl-svg" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4l2.4 5 5.6.7-4 3.9 1 5.4-5-2.7-5 2.7 1-5.4-4-3.9 5.6-.7z"/></svg></span><b>4.2</b><span>试点团队满意度</span></div>
-            <div class="hl-card"><span class="hl-ico"><svg class="hl-svg" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="7" height="7" rx="1"/><rect x="13" y="4" width="7" height="7" rx="1"/><rect x="4" y="13" width="7" height="7" rx="1"/><rect x="13" y="13" width="7" height="7" rx="1"/></svg></span><b>1 <small>套</small></b><span>Agent 设计体系 · 45 个组件</span></div>
-            <div class="hl-card"><span class="hl-ico"><svg class="hl-svg" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16l-6 7v6l-4 2v-8z"/></svg></span><b>3→1</b><span>入口收敛 · 只留一个工作入口</span></div>
-          </div>
+        <div class="hero-highlights">
+          <div class="hl-card"><b>近 1000 <small>人</small></b><span>覆盖用户</span></div>
+          <div class="hl-card"><b>4.2</b><span>试点团队满意度</span></div>
+          <div class="hl-card"><b>1 <small>套</small></b><span>Agent 设计体系 · 45 个组件</span></div>
+          <div class="hl-card"><b>3→1</b><span>入口收敛 · 只留一个工作入口</span></div>
+        </div>
       </div>
     </section>
 
         <!-- ================= NAV ================= -->
     <nav class="case-nav" data-case-nav aria-label="案例章节导航">
       <div class="container case-nav__inner">
-        <a href="#s0" data-spy="s0">为什么做2.0</a>
-        <a href="#s01" data-spy="s01">项目职责</a>
-        <a href="#r02" data-spy="r02">需求定位与分析</a>
-        <a href="#r03" data-spy="r03">设计目标与策略</a>
-        <a href="#s12" data-spy="s12">设计方案展示</a>
+        <a href="#pro-intro" data-spy="pro-intro" class="is-active">产品介绍</a>
+        <a href="#s01" data-spy="s01">职责边界</a>
+        <a href="#scenario" data-spy="scenario">场景梳理</a>
+        <a href="#s04" data-spy="s04">项目挑战</a>
+        <a href="#r03-strategy" data-spy="r03-strategy">设计策略</a>
+        <a href="#ds-input" data-spy="ds-input">解决方案</a>
+        <a href="#exec-eval" data-spy="exec-eval">评测与迭代</a>
         <a href="#s21" data-spy="s21">项目成果</a>
-        <a href="#s20" data-spy="s20">项目复盘</a>
       </div>
     </nav>
 
     <!-- ================= 01 起点与机会 ================= -->
-    <section class="chap" id="s0">
+    <section class="chap" id="pro-intro">
       <div class="container">
-        <div class="chap-mod">01 · 为什么做 2.0</div>
+        <div class="chap-mod">// 产品介绍</div>
         <div class="chap-head">
-<h2 class="sec-title">为什么做 2.0</h2>
-        <p class="chap-statement">1.0 是单点提效，缺的是流程闭环</p>
-        <p class="sec-lead">1.0 把生成一份方案做快了，但材料要人找、知识不留存、合规另走一遍、结果无人验证。提效集中在一个点，成本散在整条流程。</p>
+<h2 class="sec-title" data-en="PRODUCT INTRO"><span class="t-blue">产品</span>介绍</h2>
+        <div class="pro-pos">
+          <div class="pp-row"><span class="pp-k">产品定位</span><p>面向企业内部的 AI 办公工作台。不只是一个「会聊天的机器人」，而是能串联跨系统任务的「超级入口」。</p></div>
+          <div class="pp-row"><span class="pp-k">核心价值</span><p>让员工免于在多个系统间复制粘贴，少花时间找资料；同时确保 AI 生成的内容安全、合规、可溯源。</p></div>
+        </div>
         </div>
         <div class="chap-body">
-<div class="start-grid">
-          <div class="start-card"><span class="sc-ico"><svg class="sc-svg" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2.5v5.5M12 16v5.5M2.5 12H8M16 12h5.5"/></svg></span><b>只提效了一个点</b><span>只优化了「写」：材料收集、审核、归档仍分头处理，端到端耗时没有明显下降。</span></div>
-          <div class="start-card"><span class="sc-ico"><svg class="sc-svg" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12a8 8 0 0 1 13.6-5.7"/><path d="M20 4v5h-5"/><path d="M20 12a8 8 0 0 1-13.6 5.7"/><path d="M4 20v-5h5"/></svg></span><b>知识不回流</b><span>个人知识库需单独维护，用完即散，下次仍从零开始。</span></div>
-          <div class="start-card"><span class="sc-ico"><svg class="sc-svg" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v6c0 4.5-3 7.8-7 9-4-1.2-7-4.5-7-9V6z"/><path d="M9.5 9.5l5 5"/><path d="M14.5 9.5l-5 5"/></svg></span><b>校验在流程之外</b><span>合规审核独立于生成链路，靠人工对接，问题只能事后补救。</span></div>
-          <div class="start-card"><span class="sc-ico"><svg class="sc-svg" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="4" width="12" height="17" rx="2"/><path d="M9.5 4.5h5"/><path d="M9.5 12l5 4M14.5 12l-5 4"/></svg></span><b>结果没有验证</b><span>交付即结束，质量与使用情况没有回流，同类问题反复出现。</span></div>
-        </div>
-
-        <div class="compare compare--row">
-          <div class="cmp-col">
-            <span class="cmp-k">1.0 · 单点提效</span>
-            <div class="cmp-track">
-              <span class="cmp-step is-off">收集材料</span>
-              <i class="cmp-line is-off"></i>
-              <span class="cmp-step is-on">生成文档</span>
-              <i class="cmp-line is-off"></i>
-              <span class="cmp-step is-off">合规审核</span>
-              <i class="cmp-line is-off"></i>
-              <span class="cmp-step is-off">结果验证</span>
-            </div>
-          </div>
-          <div class="cmp-arrow" aria-hidden="true">
-            <svg width="46" height="12" viewBox="0 0 46 12" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M0 6h42"/><path d="M37 2l5 4-5 4"/></svg>
-            <span>补齐闭环</span>
-          </div>
-          <div class="cmp-col">
-            <span class="cmp-k">2.0 · 流程闭环</span>
-            <div class="cmp-track">
-              <span class="cmp-step">收集材料</span>
-              <i class="cmp-line"></i>
-              <span class="cmp-step">生成文档</span>
-              <i class="cmp-line"></i>
-              <span class="cmp-step">合规审核</span>
-              <i class="cmp-line"></i>
-              <span class="cmp-step">结果验证</span>
-              <span class="cmp-loop">↺</span>
-            </div>
-          </div>
-        </div>
-        <p class="cmp-note">仅「生成」一步被优化，前后环节仍需人工搬运；2.0 把四步串进同一入口，验证结果回流为下一次输入。</p>
+        <figure class="case-fig illu-fig">
+          <img src="../assets/product/answer-work/product-intro.svg" alt="产品介绍：一句话派活、一站式解决；面向高频处理复杂文档的业务团队；双端协同的办公形态" width="1646" height="630" loading="lazy" decoding="async">
+        </figure>
         </div>
       </div>
     </section>
 
-    <section class="chap" id="s0-scenes">
-      <div class="container">
-        <div class="chap-mod">01 · 为什么做 2.0</div>
-<div class="chap-head">
-<h2 class="sec-title">9 个候选场景，只做 5 个</h2>
-        <p class="sec-lead">按能力边界、版本节奏、体验风险三层筛选：5 个场景进入主叙事，4 个做基础版或缓做。</p>
-        </div>
-        <div class="chap-body">
-<div class="funnel">
-          <div class="funnel-steps">
-            <div class="fstep" style="--w:100%"><b>9</b><span>候选场景</span></div>
-            <div class="fstep is-on" style="--w:64%"><b>5</b><span>进主叙事</span></div>
-            <div class="fstep is-dim" style="--w:40%"><b>4</b><span>折叠 / 缓做</span></div>
-          </div>
-          <ul class="funnel-list">
-            <li><b>主叙事</b><span>群聊协作 · 会议洞察 · 智能问数 · 自动化任务 · 技能与指令</span></li>
-            <li><b>折叠</b><span>请假助手 · 代码洞察 · 智能订阅 · 记忆对话</span></li>
-          </ul>
-          <p class="funnel-note">折叠不等于不做：请假与代码依赖高权限，先在只读与建议态验证；订阅与记忆需要更长的信任积累。</p>
-        </div>
-        </div>
-      </div>
-    </section>
-
-<!-- ================= 01 职责 ================= -->
     <section class="chap" id="s01">
       <div class="container">
-        <div class="chap-mod">02 · 项目职责</div>
+        <div class="chap-mod">// 职责边界</div>
         <div class="chap-head">
-<h2 class="sec-title"><em>我负责哪一段：</em>设计主导，需求一起参与</h2>
-        <p class="sec-lead">体验设计由我主导，需求定位共同参与：范围与取舍由 PM 决策，界面与体验由我负责。</p>
+<h2 class="sec-title" data-en="RESPONSIBILITY"><span class="t-blue">职责</span>边界</h2>
+        <p class="sec-lead">体验设计由我主导；需求定义与 Agent 评测为协作面，范围与优先级由 PM 决策。</p>
         </div>
         <div class="chap-body">
-<div class="rt-wrap">
-          <table class="rt rt--duty">
-            <thead>
-              <tr>
-                <th>职责线</th>
-                <th>我负责的</th>
-                <th>关键产出</th>
-                <th>验收标准</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td>需求定位 · 参与</td>
-                <td>场景筛选、诉求分析、能力边界与风险建议（范围由 PM 决策）</td>
-                <td>需求分析、问题定义、边界建议、四类状态枚举</td>
-                <td>每个需求都写清目标、取舍与不做什么，交 PM 拍板</td>
-              </tr>
-              <tr>
-                <td>体验设计 · 主导</td>
-                <td>入口收敛、状态化组件、异常 / 空态 / 阻断、反馈链路与埋点</td>
-                <td>交互稿、组件规范、状态规则、埋点定义</td>
-                <td>界面不承诺系统做不到的事；禁用态都有原因</td>
-              </tr>
-              <tr>
-                <td>落地协作</td>
-                <td>内审机制、研发与评测对齐、灰度发布与效果回填</td>
-                <td>内审规则、灰度开关、看板字段</td>
-                <td>高风险方案在开发前被拦下，效果能回填到看板</td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
+        <figure class="case-fig duty-fig">
+          <img src="../assets/product/answer-work/duty-boundary.svg" alt="项目职责：场景筛选与能力边界、把 Agent 能力转译为可委托可理解的协作规则、判定标准与评测验收" width="1920" height="837" decoding="async">
+        </figure></div>
+      </div>
+    </section>
 
-        <div class="pills">
-          <span class="pill">不做垂直场景</span>
-          <span class="pill">不为技术债做 UI 补丁</span>
-          <span class="pill">不承诺没埋点的效果</span>
+    <section class="chap" id="scenario">
+      <div class="container">
+        <div class="chap-mod">// 场景梳理</div>
+        <div class="chap-head">
+<h2 class="sec-title" data-en="SCENARIO WALKTHROUGH"><span class="t-blue">场景</span>梳理</h2>
+        <p class="sec-lead">方案工程师的一天：从 09:00 打开电脑，到 17:20 沉淀技能，一件事在 6 个场景里走完。</p>
         </div>
-
-        <p class="case-body">一条自检：值得留下的是<b>可复用的判断标准</b>，不是某一版界面。</p>
+        <div class="chap-body">
+        <div class="ev-meta">
+          <span><b>角色</b>李工，解决方案工程师，一周内需求变了 3 次</span>
+          <span><b>任务</b>应对突发会议 → 吸收变更 → 生成新版方案</span>
+          <span><b>主张</b>AI 不只是更快的输入框，而是替人扛住认知负荷的同事</span>
+          <span><b>时间线</b>09:00 到公司 → 10:30 需求变动会议 → 17:20 下班，一天被切成 6 个情绪锚点</span>
+        </div>
+        <figure class="mood-card">
+          <div class="mc-head">
+            <span class="mc-title">情绪曲线</span>
+            <span class="mc-sub">09:00 → 17:20　Answer 如何把「心累」一路拉回「有成就感」</span>
+            <span class="mc-legend"><i class="dot dot-blue"></i>用户情绪<i class="dot dot-orange"></i>情绪拐点<i class="dot dot-soft"></i>设计介入点</span>
+          </div>
+          <svg viewBox="0 0 1064 196" width="100%" role="img" aria-label="用户情绪曲线：谷底到顶点">
+            <defs><linearGradient id="moodSc2" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#5b7bf7" stop-opacity=".16"/><stop offset="1" stop-color="#5b7bf7" stop-opacity="0"/>
+            </linearGradient></defs>
+            <line x1="48" y1="160" x2="1016" y2="160" stroke="#eff3fb" stroke-width="1.5"/>
+            <line x1="96" y1="130" x2="96" y2="160" stroke="#dce6fb" stroke-width="1.2" stroke-dasharray="3 6"/><line x1="262" y1="124" x2="262" y2="160" stroke="#dce6fb" stroke-width="1.2" stroke-dasharray="3 6"/><line x1="442" y1="92" x2="442" y2="160" stroke="#dce6fb" stroke-width="1.2" stroke-dasharray="3 6"/><line x1="622" y1="100" x2="622" y2="160" stroke="#dce6fb" stroke-width="1.2" stroke-dasharray="3 6"/><line x1="800" y1="70" x2="800" y2="160" stroke="#dce6fb" stroke-width="1.2" stroke-dasharray="3 6"/><line x1="968" y1="58" x2="968" y2="160" stroke="#dce6fb" stroke-width="1.2" stroke-dasharray="3 6"/>
+            <path d="M 96,130 C 130,129 222,131 262,124 C 318,118 396,96 442,92 C 500,88 560,96 622,100 C 690,104 742,74 800,70 C 858,66 930,62 968,58 L968,160 L96,160 Z" fill="url(#moodSc2)"/>
+            <path d="M 96,130 C 130,129 222,131 262,124 C 318,118 396,96 442,92 C 500,88 560,96 622,100 C 690,104 742,74 800,70 C 858,66 930,62 968,58" fill="none" stroke="#5b7bf7" stroke-width="2.6" stroke-linecap="round"/>
+            <circle cx="96" cy="130" r="5.5" fill="#fff" stroke="#3b6bf5" stroke-width="2.2"/><circle cx="262" cy="124" r="5.5" fill="#f79a63" stroke="#f79a63" stroke-width="2.2"/><circle cx="442" cy="92" r="5.5" fill="#fff" stroke="#3b6bf5" stroke-width="2.2"/><circle cx="622" cy="100" r="5.5" fill="#f79a63" stroke="#f79a63" stroke-width="2.2"/><circle cx="800" cy="70" r="5.5" fill="#fff" stroke="#3b6bf5" stroke-width="2.2"/><circle cx="968" cy="58" r="5.5" fill="#4360df" stroke="#4360df" stroke-width="2.2"/>
+            <text x="150" y="72" font-size="11.5" fill="#b9c3d6">谷 底</text>
+            <text x="900" y="30" font-size="11.5" fill="#b9c3d6" text-anchor="end">顶 点</text>
+            <text x="96" y="186" text-anchor="middle" font-size="11.5" fill="#9aa7bf">09:00 · 疲惫无奈</text><text x="262" y="186" text-anchor="middle" font-size="11.5" fill="#dd8a55">10:30 · 信息过载</text><text x="442" y="186" text-anchor="middle" font-size="11.5" fill="#9aa7bf">14:00 · 期待试探</text><text x="622" y="186" text-anchor="middle" font-size="11.5" fill="#dd8a55">14:10 · 观望控制</text><text x="800" y="186" text-anchor="middle" font-size="11.5" fill="#9aa7bf">15:30 · 安心认可</text><text x="968" y="186" text-anchor="middle" font-size="11.5" fill="#4360df">17:20 · 轻松成就</text>
+          </svg>
+        </figure>
+        <div class="sc-grid">
+          <figure class="sc-card">
+            <div class="sc-hd"><span class="sc-no">01</span><div><h3><b>09:00</b> · 开启工作</h3><p>上午 · 刚到公司，打开电脑</p></div></div>
+            <img src="../assets/product/answer-work/storyboard/01-open.png" alt="01 09:00 开启工作：一周变了 3 次需求，想到要重写方案就心累" loading="lazy" decoding="async" width="1182" height="720">
+            <div class="sc-body">
+              <p class="sc-emo"><span>😫</span><b>疲惫无奈</b></p>
+              <p class="sc-quote">一周变了 3 次需求，想到要重写方案就心累</p>
+              <div class="sc-row"><span class="sc-k">用户动作</span><p>打开电脑，看今天要干的活</p></div>
+              <div class="sc-row"><span class="sc-k sc-k--ans">Answer</span><p>智能待办聚合一天工作，把「需求变动会议」提到最前</p></div>
+              <div class="sc-row"><span class="sc-k sc-k--ux">UX</span><p><b>统一入口</b> · 信息聚合，不打扰，等待被唤醒</p></div>
+            </div>
+          </figure><figure class="sc-card">
+            <div class="sc-hd"><span class="sc-no">02</span><div><h3><b>10:30</b> · 会议风暴 → 散会交接</h3><p>上午到午间 · 会开 1.5 小时，散会还要自己整理</p></div></div>
+            <img src="../assets/product/answer-work/storyboard/02-meeting-notes.png" alt="02 10:30 会议风暴 → 散会交接：边听边记 1.5 小时，散会那一刻最慌" loading="lazy" decoding="async" width="1182" height="720">
+            <div class="sc-body">
+              <p class="sc-emo"><span>😵</span><b>信息过载</b></p>
+              <p class="sc-quote">边听边记 1.5 小时，散会那一刻最慌</p>
+              <div class="sc-row"><span class="sc-k">用户动作</span><p>全程记笔记，散会后手动整理纪要，再把待办一条条派下去</p></div>
+              <div class="sc-row"><span class="sc-k sc-k--ans">Answer</span><p>实时转写 → 结构化纪要 → 抽取 Action Items、标责任人，一次同步</p></div>
+              <div class="sc-row"><span class="sc-k sc-k--ux">UX</span><p><b>会议洞察 · 人在回路</b> · 无序语音变信息块，同步待办前留「确认 / 编辑」</p></div>
+            </div>
+          </figure><figure class="sc-card">
+            <div class="sc-hd"><span class="sc-no">03</span><div><h3><b>14:00</b> · 下达指令</h3><p>下午 · 准备开始写新版方案</p></div></div>
+            <img src="../assets/product/answer-work/storyboard/03-command.png" alt="03 14:00 下达指令：希望它真能帮上忙，又怕它乱写" loading="lazy" decoding="async" width="1182" height="720">
+            <div class="sc-body">
+              <p class="sc-emo"><span>🤔</span><b>期待与试探</b></p>
+              <p class="sc-quote">希望它真能帮上忙，又怕它乱写</p>
+              <div class="sc-row"><span class="sc-k">用户动作</span><p>用一句话下达指令，不填表单不选模板</p></div>
+              <div class="sc-row"><span class="sc-k sc-k--ans">Answer</span><p>输入框识别意图，自动挂载「会议上下文」，一句话变成 Agent 任务</p></div>
+              <div class="sc-row"><span class="sc-k sc-k--ux">UX</span><p><b>自然语言</b> · 知识源与技能成为输入的一部分，消除操作断点</p></div>
+            </div>
+          </figure><figure class="sc-card">
+            <div class="sc-hd"><span class="sc-no">04</span><div><h3><b>14:10</b> · 任务执行</h3><p>下午 · Answer 开始自主干活 · 重点展示</p></div></div>
+            <img src="../assets/product/answer-work/storyboard/04-execute.png" alt="04 14:10 任务执行：怕它进黑箱、卡住，或者跑偏" loading="lazy" decoding="async" width="1182" height="720">
+            <div class="sc-body">
+              <p class="sc-emo"><span>🧐</span><b>观望与控制欲</b></p>
+              <p class="sc-quote">怕它进黑箱、卡住，或者跑偏</p>
+              <div class="sc-row"><span class="sc-k">用户动作</span><p>盯着屏幕看它怎么写，随时准备插手</p></div>
+              <div class="sc-row"><span class="sc-k sc-k--ans">Answer</span><p>拆解任务、外显状态、给出兜底：无权限文档「就地授权 / 跳过」</p></div>
+              <div class="sc-row"><span class="sc-k sc-k--ux">UX</span><p><b>状态兜底</b> · 过程可见、可暂停改目标、异常有恢复阶梯</p></div>
+            </div>
+          </figure><figure class="sc-card">
+            <div class="sc-hd"><span class="sc-no">05</span><div><h3><b>15:30</b> · 结果交付</h3><p>下午 · 方案生成完毕</p></div></div>
+            <img src="../assets/product/answer-work/storyboard/05-deliver.png" alt="05 15:30 结果交付：框架和内容都不错，省下大半天" loading="lazy" decoding="async" width="1182" height="720">
+            <div class="sc-body">
+              <p class="sc-emo"><span>😌</span><b>安心与认可</b></p>
+              <p class="sc-quote">框架和内容都不错，省下大半天</p>
+              <div class="sc-row"><span class="sc-k">用户动作</span><p>审阅初稿，核对数据准确性</p></div>
+              <div class="sc-row"><span class="sc-k sc-k--ans">Answer</span><p>标准文档输出，关键结论带引用角注，与上一版冲突处高亮待复核</p></div>
+              <div class="sc-row"><span class="sc-k sc-k--ux">UX</span><p><b>结果可信</b> · 不做无来源的生成，判断权稳妥交还给人</p></div>
+            </div>
+          </figure><figure class="sc-card">
+            <div class="sc-hd"><span class="sc-no">06</span><div><h3><b>17:20</b> · 闭环沉淀</h3><p>下班前 · 提交任务并复盘</p></div></div>
+            <img src="../assets/product/answer-work/storyboard/06-sediment.png" alt="06 17:20 闭环沉淀：对 AI 的好感度飙升，顺手点了个赞" loading="lazy" decoding="async" width="1182" height="720">
+            <div class="sc-body">
+              <p class="sc-emo"><span>😎</span><b>轻松有成就感</b></p>
+              <p class="sc-quote">对 AI 的好感度飙升，顺手点了个赞</p>
+              <div class="sc-row"><span class="sc-k">用户动作</span><p>微调方案后提交，顺手点赞</p></div>
+              <div class="sc-row"><span class="sc-k sc-k--ans">Answer</span><p>提示「已保存为个人技能，下次一键唤醒」，反馈进入分派后台</p></div>
+              <div class="sc-row"><span class="sc-k sc-k--ux">UX</span><p><b>反馈闭环</b> · 单次任务沉淀为长期能力，越用越懂你</p></div>
+            </div>
+          </figure>
+        </div>
         </div>
       </div>
     </section>
 
-    <!-- ================= PART II ================= -->
+    <section class="chap" id="s04">
+      <div class="container">
+        <div class="chap-mod">// 项目挑战</div>
+        <div class="chap-head">
+<h2 class="sec-title" data-en="USER PAIN POINTS"><span class="t-blue">用户</span>痛点</h2>
+        <p class="sec-lead">AI 在执行复杂办公任务时，用户的负面体验往往并非源于「模型不够聪明」，而是由于交互机制的缺失导致的四大痛点。</p>
+        </div>
+        <div class="chap-body">
+        <figure class="case-fig illu-fig">
+          <img src="../assets/product/answer-work/pain-points-v2.svg" alt="用户痛点：单点提效、知识不回流、校验在流程外、结果没有验证" width="1920" height="686" loading="lazy" decoding="async">
+        </figure></div>
+      </div>
+    </section>
+
+    <section class="chap" id="s04-challenge">
+      <div class="container">
+        <div class="chap-mod">// 项目挑战</div>
+        <div class="chap-head">
+<h2 class="sec-title" data-en="PROJECT CHALLENGE"><span class="t-blue">项目</span>挑战</h2>
+        <p class="sec-lead">AI 的概率性、企业合规的刚性、用户对「交出去」的谨慎，叠加在同一条工作流上。</p>
+        </div>
+        <div class="chap-body">
+        <figure class="case-fig illu-fig">
+          <img src="../assets/product/answer-work/project-challenge.svg" alt="项目挑战：不确定性、交接损耗、信任成本" width="1465" height="542" loading="lazy" decoding="async">
+        </figure></div>
+      </div>
+    </section>
 
     
 
     
 
-    <!-- ================= 02–05 怎么想清楚（手风琴） ================= -->
-    <section class="chap" id="r02">
+    
+
+    <section class="chap" id="r03-strategy">
       <div class="container">
-        <div class="chap-mod">03 · 需求定位与分析</div>
+        <div class="chap-mod">// 设计策略</div>
         <div class="chap-head">
-<h2 class="sec-title"><em>用户卡在哪：</em>六个现象，四个模型问题</h2>
-        <p class="sec-lead">需求先回到用户任务，再按证据强度分级，最后收敛为可被设计的问题。</p>
+<h2 class="sec-title" data-en="DESIGN STRATEGY"><span class="t-blue">设计</span>策略</h2>
+        <p class="sec-lead">基于上述痛点，体验设计的核心任务是从「画界面」转向「定义人机协作规则」，通过四大策略实现闭环。</p>
         </div>
         <div class="chap-body">
-<h3 class="sub-h">先回到任务链，而不是功能列表</h3>
-        <p class="case-body">九个功能单独看没有意义。把一天的工作摊成一条链，断点自然显现：用户要的不是功能，是把事办完。</p>
-
-        <div class="chain">
-          <div class="chain-step is-bp">
-            <b>查资料</b><span>WeLink 文档、知识中心、群聊历史</span>
-          </div>
-          <div class="chain-step is-bp">
-            <b>找数据</b><span>BI 报表、业务系统、历史结论</span>
-          </div>
-          <div class="chain-step">
-            <b>写文档</b><span>拼装结构、复述结论</span>
-          </div>
-          <div class="chain-step">
-            <b>开会 / 总结</b><span>拉齐、记录、分发</span>
-          </div>
-          <div class="chain-step is-bp">
-            <b>跨系统办事</b><span>请假、审批、代码、订阅</span>
-          </div>
-        </div>
-
-        <div class="revision">
-          <b>认知修正</b>
-          <p>原以为是引导不足，实际是信息架构按系统来源组织：用户必须先知道数据在哪，才能选对入口。<span class="grade grade--inf">推断</span>（待访谈验证）</p>
-        </div>
-
-        <h3 class="sub-h">现象 → 根因 → 设计问题</h3>
-        <p class="case-body">每条都标注兜底与连锁风险；证据分三档——<span class="grade grade--obs">观察</span>看得见的、<span class="grade grade--inf">推断</span>从数据里读出来的、<span class="grade grade--hyp">假设</span>还需要验证的。</p>
-
-        <div class="rt-wrap">
-          <table class="rt rt--six">
-            <thead>
-              <tr>
-                <th>现象</th>
-                <th>根因</th>
-                <th>设计问题</th>
-                <th>兜底策略</th>
-                <th>连锁风险</th>
-                <th>证据</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td>三个知识源入口，用户先选系统再提问</td>
-                <td>入口按系统来源组织，不按任务组织</td>
-                <td>入口能否从「选场景」变成「给信号」</td>
-                <td>保留旧入口跳转</td>
-                <td>选错一次不再信任，波及全场景</td>
-                <td><span class="grade grade--obs">观察</span>全量约 700 人使用三个入口</td>
-              </tr>
-              <tr>
-                <td>选了助手就不能传文件，任务直接报错</td>
-                <td>互斥校验写死在前端</td>
-                <td>互斥该由谁消解：系统还是用户</td>
-                <td>报错时提示可移除助手</td>
-                <td>任务中断，用户以为产品坏了</td>
-                <td><span class="grade grade--obs">观察</span>22 条 BUG 中同类待核</td>
-              </tr>
-              <tr>
-                <td>没有输出仍显示复制 / 分享 / 点赞</td>
-                <td>界面替系统做了承诺</td>
-                <td>状态怎么才算诚实</td>
-                <td>无输出时隐藏操作</td>
-                <td>信任被磨掉，且无法归因</td>
-                <td><span class="grade grade--obs">观察</span>走查发现 5 处</td>
-              </tr>
-              <tr>
-                <td>自动化到点没结果，用户不知道发生了什么</td>
-                <td>长任务黑箱，进度不可见</td>
-                <td>过程如何可见、失败如何恢复</td>
-                <td>任务卡 + 通知 + 重试</td>
-                <td>订阅类能力整体失信</td>
-                <td><span class="grade grade--inf">推断</span>群聊 33 条反馈中的高频词</td>
-              </tr>
-              <tr>
-                <td>请假、代码、问数不敢用</td>
-                <td>权限与确认点不可见</td>
-                <td>权责边界怎么被看见</td>
-                <td>确认点 + 替代路径</td>
-                <td>高风险场景无人使用</td>
-                <td><span class="grade grade--hyp">假设</span>需访谈确认</td>
-              </tr>
-              <tr>
-                <td>点踩不填原因，分单靠猜</td>
-                <td>反馈不可定位、不可分派</td>
-                <td>反馈如何从情绪变成问题</td>
-                <td>保留轻量点踩通道</td>
-                <td>同类问题反复出现</td>
-                <td><span class="grade grade--obs">观察</span>85 条反馈 / 27 点踩</td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-
-        <p class="case-body">六个现象收敛下来，其实是四个模型问题：<b>入口模型</b>（选场景还是给信号）、<b>状态模型</b>（界面能不能承诺）、<b>信任模型</b>（权限与过程可不可见）、<b>反馈模型</b>（情绪能不能变成可分派的问题）。方案按这四个模型展开，而不是按功能清单。</p>
-
-        <div class="todo">
-          <b>待补素材</b>
-          <ul>
-            <li>用户原声 2–3 条（访谈记录或群聊截图，可匿名），用来替换「推断」与「假设」两档标注</li>
-            <li>22 条 BUG 的分类结果，确认「互斥类」占比</li>
-            <li>走查发现的 5 处「无输出仍有操作」截图</li>
-          </ul>
-        </div>
-        </div>
+        <figure class="case-fig illu-fig">
+          <img src="../assets/product/answer-work/design-strategy-v3.svg" alt="设计策略：四大策略，从画界面向定义人机协作规则" width="1801" height="764" loading="lazy" decoding="async">
+        </figure></div>
       </div>
     </section>
-<section class="chap" id="r03">
+
+    <section class="chap" id="ds-input">
       <div class="container">
-        <div class="chap-mod">04 · 设计目标与策略</div>
+        <div class="chap-mod">// 解决方案</div>
         <div class="chap-head">
-<h2 class="sec-title"><em>给自己定的规矩：</em>从问题，到可执行的判断</h2>
-        <p class="sec-lead">五个目标由设计问题推导而来；三层策略由 AI 的概率性倒逼而来。</p>
+<h2 class="sec-title" data-en="SOLUTION · LAYOUT"><span class="t-blue">解决方案</span> 01</h2>
+        <p class="sec-lead">长链路、多状态的 Agent 产品，底层信息架构与空间布局是所有交互发生的前提：它决定用户看哪里、任务怎么推进、多任务之间怎么切换。</p>
         </div>
         <div class="chap-body">
-<h3 class="sub-h">五个目标，每个挂一条问题与一组指标</h3>
-        <div class="targets">
-          <div class="target">
-            <span class="tid">G1</span>
-            <h3>降低入口选择成本</h3>
-            <dl>
-              <dt>设计问题</dt><dd>入口按任务而非系统组织</dd>
-              <dt>成功指标</dt><dd>入口误选率 / 首次任务完成率</dd>
-              <dt>覆盖场景</dt><dd>群聊 / 会议 / 问数 / 技能</dd>
-            </dl>
-          </div>
-          <div class="target">
-            <span class="tid">G2</span>
-            <h3>让任务过程可理解、可干预</h3>
-            <dl>
-              <dt>设计问题</dt><dd>长任务黑箱，用户不知道进行到哪</dd>
-              <dt>成功指标</dt><dd>任务完成率 / 平均恢复步数</dd>
-              <dt>覆盖场景</dt><dd>自动化 / 会议洞察</dd>
-            </dl>
-          </div>
-          <div class="target">
-            <span class="tid">G3</span>
-            <h3>让权责边界可见、结果可信</h3>
-            <dl>
-              <dt>设计问题</dt><dd>权限与确认点不可见</dd>
-              <dt>成功指标</dt><dd>确认点触发率 / 越权拦截率 / 引用覆盖率</dd>
-              <dt>覆盖场景</dt><dd>请假 / 代码 / 问数</dd>
-            </dl>
-          </div>
-          <div class="target">
-            <span class="tid">G4</span>
-            <h3>让失败可恢复</h3>
-            <dl>
-              <dt>设计问题</dt><dd>失败没有下一步，只能重来</dd>
-              <dt>成功指标</dt><dd>重试成功率 / 转人工率</dd>
-              <dt>覆盖场景</dt><dd>自动化 / 群聊协作</dd>
-            </dl>
-          </div>
-          <div class="target">
-            <span class="tid">G5</span>
-            <h3>让反馈可定位、可分派</h3>
-            <dl>
-              <dt>设计问题</dt><dd>反馈只有情绪，没有坐标</dd>
-              <dt>成功指标</dt><dd>分派准确率 / badcase 关闭率</dd>
-              <dt>覆盖场景</dt><dd>全场景</dd>
-            </dl>
-          </div>
-        </div>
-
-        <h3 class="sub-h">策略不是从功能来，是从 AI 的特性来</h3>
-        <p class="case-body">AI 会出错、会跑偏、会中途停止，因此策略顺序固定：<b>先防错，再建信任，最后谈增益</b>；合规是贯穿各层的底座。</p>
-
-        <div class="stack">
-          <div class="stack-layer is-gain">
-            <div class="ly"><em>GAIN</em>增益层 · 值得用</div>
-            <div>主动服务、记忆个性化、Agent 协作、跨端连续——这一层决定「为什么不用普通搜索」。</div>
-          </div>
-          <div class="stack-layer">
-            <div class="ly"><em>TRUST</em>信任层 · 敢用</div>
-            <div>权限可见、来源可溯、过程可见、失败有下一步、留痕可查——这一层决定「敢不敢把事交出去」。</div>
-          </div>
-          <div class="stack-layer">
-            <div class="ly"><em>SAFETY</em>防错层 · 不出错</div>
-            <div>引用可核验、置信标注、确认点、可撤回、能力边界拒绝——这一层决定「错了会怎样」。</div>
-          </div>
-          <div class="stack-layer is-base">
-            <div class="ly"><em>BASE</em>合规基座</div>
-            <div>权限继承、数据分级、脱敏、审计留痕、本地处理——贯穿三层，不单独成章，每个方案页都要有一条合规设计点。</div>
-          </div>
-        </div>
-
-        <h3 class="sub-h">策略 → 目标 → 方案，一条不漏</h3>
-        <div class="rt-wrap">
-          <table class="rt">
-            <thead>
-              <tr>
-                <th>策略</th>
-                <th>AI 特性</th>
-                <th>用户风险</th>
-                <th>对应目标</th>
-                <th>落地方案组</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td>S1 信号化输入替代场景选择</td>
-                <td>自然语言、意图不确定</td>
-                <td>选错入口</td>
-                <td>G1</td>
-                <td>A 入口组</td>
-              </tr>
-              <tr>
-                <td>S2 状态化交互 + 过程外显</td>
-                <td>多步骤、长时运行</td>
-                <td>黑箱、失控</td>
-                <td>G2</td>
-                <td>B 状态组</td>
-              </tr>
-              <tr>
-                <td>S3 可校验与可撤回</td>
-                <td>概率性输出</td>
-                <td>结果不可信</td>
-                <td>G3</td>
-                <td>B 状态组 / C 恢复组</td>
-              </tr>
-              <tr>
-                <td>S4 恢复阶梯</td>
-                <td>会失败、会跑偏</td>
-                <td>失败没有下一步</td>
-                <td>G4</td>
-                <td>C 恢复组</td>
-              </tr>
-              <tr>
-                <td>S5 两级标签 + 自动分派</td>
-                <td>反馈分散、不可归因</td>
-                <td>问题反复出现</td>
-                <td>G5</td>
-                <td>D 反馈组</td>
-              </tr>
-              <tr>
-                <td>S6 四层架构 + 组件规范</td>
-                <td>多形态、多能力</td>
-                <td>体验碎片化</td>
-                <td>横向</td>
-                <td>E 体系组</td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-
-        <div class="todo">
-          <b>待补素材</b>
-          <ul>
-            <li>每个策略一行「还考虑过 X，因 Y 未采用」——证明不是只想到一个方案</li>
-            <li>策略推导中被否掉的备选（例如「保留三入口 + 引导」）</li>
-          </ul>
+        <div class="sol-chip">对应策略 · 基础容器（承载后续所有交互策略）</div><figure class="case-fig sol-ph"><div class="ph-box"><span>界面占位</span><b>Web 端全景布局图：三栏结构、焦点与多线并行</b></div></figure><div class="plan-index"><div class="pi-row"><span class="pi-n">01</span><b>三栏自适应</b><span>左：会话与任务历史；中：主对话流与输入区；右：任务执行面板 / 产物预览</span><i>空间组织</i></div><div class="pi-row"><span class="pi-n">02</span><b>空间解耦</b><span>「对话」与「任务执行」分开：中间负责意图沟通，右栏承载长任务状态与复杂文档</span><i>多线并行</i></div><div class="pi-row"><span class="pi-n">03</span><b>视觉焦点引导</b><span>输入框常在视觉中心；长任务启动时右栏自动展开，注意力从「聊天」滑向「监控」</span><i>焦点过渡</i></div></div><div class="sol-guard">
+          <div><b>兜底</b><p>分辨率不足（轻量办公本）时，右侧面板折叠为抽屉，保证主对话流空间完整。</p></div>
+          <div><b>连锁</b><p>布局不合理时，系统日志会淹没对话流；独立右栏让过程外显不打断新的提问。</p></div>
         </div>
         </div>
       </div>
     </section>
-<section class="chap" id="s02">
+
+    <section class="chap" id="ds-intent">
       <div class="container">
-        <div class="chap-mod">04 · 设计目标与策略</div>
+        <div class="chap-mod">// 解决方案</div>
         <div class="chap-head">
-<h2 class="sec-title"><em>权责区分：</em>AI 不替人背锅</h2>
-        <p class="sec-lead">AI 负责「找、拼、改、校验」这类高频低风险环节；人负责「结论确认、权限与承诺」这类低频高风险环节。</p>
+<h2 class="sec-title" data-en="SOLUTION · INPUT"><span class="t-blue">解决方案</span> 02</h2>
+        <p class="sec-lead">把文件、知识源、技能从「场景选项」降成「输入信号」，用户不必先做选择题。</p>
         </div>
         <div class="chap-body">
-<div class="rt-wrap">
-          <table class="rt rt--persona">
-            <thead>
-              <tr>
-                <th>角色</th>
-                <th>核心任务</th>
-                <th>频次 · 痛点</th>
-                <th>AI 可介入（提效）</th>
-                <th>人必须把关（兜底）</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td>一线员工</td>
-                <td>查制度与流程、找数据、写文档周报、总结群聊与会议</td>
-                <td>极高 · 找不到、重复劳动</td>
-                <td>意图识别、知识检索、总结提炼、起草与排版</td>
-                <td>结论是否可用、是否对外表达</td>
-              </tr>
-              <tr>
-                <td>部门主管</td>
-                <td>看团队使用、识别卡点、推动落地</td>
-                <td>中 · 信息不全、口径不一</td>
-                <td>汇总对比、使用情况、卡点预警</td>
-                <td>是否推广、是否对外承诺</td>
-              </tr>
-              <tr>
-                <td>合规 / IT</td>
-                <td>权限、数据安全、审计与留痕</td>
-                <td>中 · 风险大、责任重</td>
-                <td>权限继承、桌面端本地处理、操作留痕</td>
-                <td>授权、审计、签字担责</td>
-              </tr>
-            </tbody>
-          </table>
+        <div class="sol-chip">对应策略 · 自然语言委托与上下文装配</div><figure class="case-fig">
+          <img src="../assets/product/answer-work/09-input.webp" alt="一个输入框：用 / 唤起文件、知识源、技能" loading="lazy" decoding="async" width="1800" height="1125" data-zoom>
+          <figcaption>输入：一个框承载全部信号</figcaption>
+        </figure><div class="plan-index"><div class="pi-row"><span class="pi-n">01</span><b>`/` 唤起面板</b><span>输入 / 唤起浮层，文件、知识源、技能统一成信号，不要求先选场景</span><i>降维输入</i></div><div class="pi-row"><span class="pi-n">02</span><b>上下文 Chip</b><span>自动挂载「会议纪要-XXX」「方案 V1」，支持一键取消挂载</span><i>可纠偏</i></div><div class="pi-row"><span class="pi-n">03</span><b>意图路由反馈</b><span>轻提示「已自动分派至知识中心」，不暴露底层 Agent 调度</span><i>去黑盒</i></div></div><div class="sol-guard">
+          <div><b>兜底</b><p>识别错意图时，发送前修改上方 Chip 即可纠偏，不必重来一遍。</p></div>
+          <div><b>连锁</b><p>上下文装配越准，后续执行越稳；前置条件错了，长任务就要整段重写。</p></div>
         </div>
-
-        <div class="pills">
-          <span class="pill">AI 找 / 拼 / 改 / 校验</span>
-          <span class="pill">人确认结论与权限</span>
-          <span class="pill">界面不替人签字</span>
-        </div>
-
-        <p class="case-body">这张表决定了后面每一个设计动作：凡是 <b>AI 能做的</b>，就不该让用户填表；凡是 <b>人必须负责的</b>，界面就不能替他点「确认」。</p>
-
-        <p class="case-body">目标不是把功能做多，而是让用户只记一个入口、敢把任务交出去、失败时知道为什么。</p>
         </div>
       </div>
     </section>
-<section class="chap" id="s03-div">
-      <div class="container">
-        <div class="chap-mod">04 · 设计目标与策略</div>
-        <h3 class="sub-h" style="margin-top:0">五个策略判断：结论、因果与取舍</h3>
-        <p class="case-body">五个判断——边界、骨架、入口与状态、数据、机制。每一个都先写结论，再写因果与取舍。</p>
-      </div>
-    </section>
 
-<section class="chap" id="s03">
+    <section class="chap" id="exec-glass">
       <div class="container">
-        <div class="chap-mod">04 · 设计目标与策略</div>
+        <div class="chap-mod">// 解决方案</div>
         <div class="chap-head">
-<h2 class="sec-title"><em>能力边界：</em>先决定不做什么</h2>
-        <p class="sec-lead">Answer 只做「入口」，不做垂直场景；把垂域能力封装成工具，交给主 Agent 调度。</p>
+<h2 class="sec-title" data-en="SOLUTION · STATE"><span class="t-blue">解决方案</span> 03</h2>
+        <p class="sec-lead">长任务是信任最容易断的地方：用户不知道它在干什么、卡在哪、能不能接管。这一章把任务面板拆开看。</p>
         </div>
         <div class="chap-body">
-<div class="chain chain--3">
-          <div class="chain-row">
-            <span class="chain-k"><svg class="chain-ico" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="5.6" r="2.5" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M8 8.1v4.6M5.2 12.7h5.6" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>因为</span>
-            <p class="chain-v">信息散在 WeLink 文档、群聊、知识中心、BI、代码仓库；跨系统办事要反复复制粘贴；敏感数据不敢上云。</p>
-          </div>
-          <span class="chain-arrow" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M2.6 8h9M8.6 4.8 12 8l-3.4 3.2" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-          <div class="chain-row">
-            <span class="chain-k"><svg class="chain-ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.6 8h9.2M8.8 4.8 12 8l-3.2 3.2" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>导致</span>
-            <p class="chain-v">一天里大量时间花在「找」和「搬」上，真正的判断被切碎；<b>所以需要一个懂公司知识、能跨系统执行的通用入口</b>。</p>
-          </div>
-          <span class="chain-arrow" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M2.6 8h9M8.6 4.8 12 8l-3.4 3.2" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-          <div class="chain-row">
-            <span class="chain-k"><svg class="chain-ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.8 4.6h4.1a3.5 3.5 0 0 1 3.5 3.5v2.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/><path d="M8 8.2 10.4 10.6 12.8 8.2" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>但是</span>
-            <p class="chain-v">如果通用助手什么都做，既做不深，又会和垂直业务团队正面冲突，用户面对多个助手只会<b>选错一次就不再信任</b>。</p>
-          </div>
-          <div class="chain-row chain-row--end">
-            <span class="chain-k"><svg class="chain-ico" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="5.2" fill="none" stroke="currentColor" stroke-width="1.4"/><circle cx="8" cy="8" r="2.1" fill="none" stroke="currentColor" stroke-width="1.4"/><circle cx="8" cy="8" r=".95" fill="currentColor"/></svg>方案策略</span>
-            <p class="chain-v">确立战略边界：<b>Chat 是入口，垂域是能力</b>。主 Agent 负责意图分发与权限校验；解决方案生成、合规审核等垂域助手经 A2A 封装为工具，由主 Agent 统一决策调用，办公与专业隔离。</p>
-          </div>
+        <div class="sol-chip">对应策略 · 状态外显与异常兜底机制｜高光展示</div><figure class="case-fig">
+          <img src="../assets/product/answer-work/05-process.webp" alt="右侧任务执行面板的玻璃盒状态" loading="lazy" decoding="async" width="1800" height="1125" data-zoom>
+          <figcaption>任务面板：步骤、状态与过程外显</figcaption>
+        </figure><figure class="case-fig sol-ph"><div class="ph-box"><span>界面占位</span><b>异常状态：权限不足的阻断卡片与「就地授权 / 跳过」</b></div></figure><div class="plan-index"><div class="pi-row"><span class="pi-n">01</span><b>任务步骤条</b><span>1 读取文档（已完成）→ 2 检索指标（进行中）→ 3 生成大纲（待执行），顶部带耗时预估</span><i>进度可见</i></div><div class="pi-row"><span class="pi-n">02</span><b>ReAct 动作外显</b><span>「正在分析 GitLab 代码…」把技术动作翻译成用户看得懂的话</span><i>去黑盒</i></div><div class="pi-row"><span class="pi-n">03</span><b>干预入口</b><span>面板常驻「暂停」「修改目标」，随时接管</span><i>可控制</i></div></div><div class="sol-guard">
+          <div><b>兜底</b><p>权限不足时给阻断卡：就地申请授权，或跳过该文件继续。</p></div>
+          <div><b>连锁</b><p>跳过授权后，后续方案自动标注「该结论缺失 XX 研发文档依据」，把后果说清楚。</p></div>
         </div>
-        <p class="case-body">这条边界写进 PRD 的第一页，后续所有需求都在这个框架下展开——用户只需要记住一个入口。</p>
-
-        <figure class="boundary">
-          <div class="boundary-flow">
-            <div>
-              <span class="boundary-k">入口 / 只做一个</span>
-              <div class="boundary-box boundary-box--hero"><b>Answer</b><span>通用办公场景助手</span></div>
-            </div>
-            <div class="boundary-arrow" aria-hidden="true">→</div>
-            <div>
-              <span class="boundary-k">调度</span>
-              <div class="boundary-box"><b>主 Agent</b><span>意图识别 · 分发</span></div>
-            </div>
-            <div class="boundary-arrow" aria-hidden="true">→</div>
-            <div>
-              <span class="boundary-k">能力 / A2A 工具</span>
-              <div class="boundary-tools">
-                <span class="boundary-tool boundary-tool--on">解决方案生成</span>
-                <span class="boundary-tool boundary-tool--on">合规审核</span>
-                <span class="boundary-tool">其他垂域助手</span>
-              </div>
-              <span class="boundary-note">垂域团队保留自己的落地空间</span>
-            </div>
-          </div>
-          <div class="boundary-rules">
-            <div class="boundary-rule"><b>规则 01 · 入口只留一个</b><span>用户不必先判断自己属于哪一类</span></div>
-            <div class="boundary-rule"><b>规则 02 · 能力各自生长</b><span>垂域助手封装成可调用工具</span></div>
-            <div class="boundary-rule"><b>规则 03 · 办公与专业隔离</b><span>数据、权限不跨域</span></div>
-          </div>
-          <figcaption class="boundary-caption">能力边界：Answer 是入口，垂域是能力 · 解决方案生成 / 合规审核 作为工具被调度</figcaption>
-        </figure>
         </div>
       </div>
     </section>
-<section class="chap" id="s04">
+
+    <section class="chap" id="ds-output">
       <div class="container">
-        <div class="chap-mod">04 · 设计目标与策略</div>
+        <div class="chap-mod">// 解决方案</div>
         <div class="chap-head">
-<h2 class="sec-title"><em>产品骨架：</em>一个入口，四个「能」，三种形态</h2>
-        <p class="sec-lead">用「四个能」定义价值，用「三种形态」定义场景，用「四个全」定义底座。</p>
+<h2 class="sec-title" data-en="SOLUTION · TRUST"><span class="t-blue">解决方案</span> 04</h2>
+        <p class="sec-lead">每条数据可溯源、冲突处有提示、关键动作交还给人——判断权不交给 AI。</p>
         </div>
         <div class="chap-body">
-<div class="chain chain--3">
-          <div class="chain-row">
-            <span class="chain-k"><svg class="chain-ico" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="5.6" r="2.5" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M8 8.1v4.6M5.2 12.7h5.6" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>因为</span>
-            <p class="chain-v">用户的日常需求跨度极大——查资料、干活、造东西、让助手越用越懂自己，单一问答接不住。</p>
-          </div><span class="chain-arrow" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M2.6 8h9M8.6 4.8 12 8l-3.4 3.2" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-          <div class="chain-row">
-            <span class="chain-k"><svg class="chain-ico" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="5.2" fill="none" stroke="currentColor" stroke-width="1.4"/><circle cx="8" cy="8" r="2.1" fill="none" stroke="currentColor" stroke-width="1.4"/><circle cx="8" cy="8" r=".95" fill="currentColor"/></svg>所以</span>
-            <p class="chain-v">拆成四个「能」：<b>能查</b>（知识 / 数据 / 会议 / 文档）、<b>能干活</b>（任务执行 / 自动化）、<b>能创造</b>（建技能 / 出成品）、<b>能成长</b>（记忆与偏好）。</p>
-          </div><span class="chain-arrow" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M2.6 8h9M8.6 4.8 12 8l-3.4 3.2" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-          <div class="chain-row">
-            <span class="chain-k"><svg class="chain-ico" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="5.6" r="2.5" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M8 8.1v4.6M5.2 12.7h5.6" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>因为</span>
-            <p class="chain-v">使用场景的物理位置不同：在群里随手问、在电脑前深度工作、处理不方便上云的本地文件。</p>
-          </div>
-          <div class="chain-row chain-row--end">
-            <span class="chain-k"><svg class="chain-ico" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="5.2" fill="none" stroke="currentColor" stroke-width="1.4"/><circle cx="8" cy="8" r="2.1" fill="none" stroke="currentColor" stroke-width="1.4"/><circle cx="8" cy="8" r=".95" fill="currentColor"/></svg>所以</span>
-            <p class="chain-v">三种形态：<b>Bot 最无缝</b>、<b>Web 最沉浸</b>、<b>Pro 最安全</b>。三端共用一套知识与记忆，形态只决定「在哪用」，不决定「能不能用」。</p>
-          </div>
+        <div class="sol-chip">对应策略 · 溯源校验与 Human-in-the-Loop</div><figure class="case-fig">
+          <img src="../assets/product/answer-work/01-knowledge.webp" alt="关键结论带引用角注，可回到原文" loading="lazy" decoding="async" width="1800" height="1125" data-zoom>
+          <figcaption>输出：引用角注与来源展开</figcaption>
+        </figure><div class="plan-index"><div class="pi-row"><span class="pi-n">01</span><b>引用角注</b><span>结论旁上标 [1]，点击右侧呼出溯源卡片，回到原文片段</span><i>可追溯</i></div><div class="pi-row"><span class="pi-n">02</span><b>冲突高亮</b><span>引用旧版数据时橙色底纹提示「与最新会议结论冲突，请核对」</span><i>防误用</i></div><div class="pi-row"><span class="pi-n">03</span><b>HITL 确认</b><span>点「同步到待办」弹确认卡写明影响范围，需手动确认</span><i>责任边界</i></div></div><div class="sol-guard">
+          <div><b>兜底</b><p>低置信度或零来源内容用灰字，悬浮提示「需人工核实」。</p></div>
+          <div><b>连锁</b><p>省略确认点容易误派任务、触发合规事故；强制确认把责任划在人机交接处。</p></div>
         </div>
-
-        <div class="stack" aria-label="产品全景：四个全、四个能、三种形态">
-          <div class="stack-row">
-            <span class="stack-k">底座 · 四个「全」</span>
-            <div class="stack-cells">
-              <div class="stack-cell"><b>入口全</b><span>Bot / Web / 桌面 / 业务系统</span></div>
-              <div class="stack-cell"><b>知识全</b><span>知识中心 + WeLink + 数据 + 联网</span></div>
-              <div class="stack-cell"><b>工具全</b><span>解决方案生成 / 合规审核 / MCP</span></div>
-              <div class="stack-cell"><b>记忆全</b><span>短期上下文 + 长期记忆，跨端延续</span></div>
-            </div>
-          </div>
-          <div class="stack-arrow">↓</div>
-          <div class="stack-row stack-row--accent">
-            <span class="stack-k">价值 · 四个「能」</span>
-            <div class="stack-cells">
-              <div class="stack-cell"><b>能查</b><span>知识 · 数据 · 会议 · 文档</span></div>
-              <div class="stack-cell"><b>能干活</b><span>任务执行 · 自动化</span></div>
-              <div class="stack-cell"><b>能创造</b><span>建技能 · 出成品</span></div>
-              <div class="stack-cell"><b>能成长</b><span>越用越懂你</span></div>
-            </div>
-          </div>
-          <div class="stack-arrow">↓</div>
-          <div class="stack-row">
-            <span class="stack-k">场景 · 三种形态</span>
-            <div class="stack-cells">
-              <div class="stack-cell"><b>WeLink Bot</b><span>最无缝：在群聊里随叫随到</span></div>
-              <div class="stack-cell"><b>网页端</b><span>最沉浸：长文阅读与复杂任务</span></div>
-              <div class="stack-cell"><b>桌面端 PRO</b><span>最安全：数据不出本机</span></div>
-              <div class="stack-cell"><b>同一套知识与记忆</b><span>形态只决定「在哪用」</span></div>
-            </div>
-          </div>
-        </div>
-
-        <p class="case-body">四个「全」决定能力上限，四个「能」决定用户感知——用户只记得住「能干什么」，不会记得「接了什么」。</p>
-
-        <h3 class="case-sub">协作模型：六步循环</h3>
-        <p class="case-body">我把理想中的协作拆成六步。它不是一个一次性的流水线：任何一步发现信息不足，都要能回到上一步，或者停下来问人。</p>
-        <div class="pipeline">
-          <div class="pipeline-step"><span class="no">01</span><h3>理解目标</h3><p>用户要的是答案，还是一个能交出去的结果。</p></div>
-          <div class="pipeline-step"><span class="no">02</span><h3>获取上下文</h3><p>知识、文件、记忆、会话历史，按任务装配。</p></div>
-          <div class="pipeline-step"><span class="no">03</span><h3>思考规划</h3><p>拆子任务，决定用技能、工具还是子智能体。</p></div>
-          <div class="pipeline-step"><span class="no">04</span><h3>执行任务</h3><p>调用、观察、再判断，过程对用户可见。</p></div>
-          <div class="pipeline-step"><span class="no">05</span><h3>验证结果</h3><p>主 Agent 校验、补引用、标注不确定。</p></div>
-          <div class="pipeline-step"><span class="no">06</span><h3>人机协作</h3><p>确认、修改、撤回，或把这次执行沉淀为能力。</p></div>
-        </div>
-
-        <h3 class="case-sub">人机分工：AI 把事做完，人决定做到哪</h3>
-        <p class="case-body">AI 负责理解目标、补齐上下文、规划步骤、执行与自检；人负责定目标、给权限、做取舍、承担后果。这条分工线，决定了界面上什么该自动、什么该停下来。</p>
-
-        <figure class="case-fig">
-          <img src="../assets/img/answer-division.webp" alt="AI 与人各自负责的边界，以及自动执行、需要确认、可以撤回三类动作" loading="lazy" decoding="async" width="1600" height="614" data-zoom>
-          <figcaption>分工与权限：AI 把事做完 / 人决定做到哪 · 自动、确认、可撤回</figcaption>
-        </figure>
-
-        <p class="case-body">我把系统的动作收敛成三类：自动执行（只读检索、知识问答、低风险生成）、需要确认（写操作、对外发送、授权与付费、覆盖或删除）、可以撤回（生成、发送、任务变更都留暂停 / 重试 / 撤销的出口）。</p>
-
-        <p class="case-body">「请求批准」不是一个弹窗，而是人和 AI 之间的权限边界。边界越清楚，用户越敢把更大的任务交出去。</p>
         </div>
       </div>
     </section>
-<section class="chap" id="s06">
+
+    <section class="chap" id="ds-deliver">
       <div class="container">
-        <div class="chap-mod">04 · 设计目标与策略</div>
+        <div class="chap-mod">// 解决方案</div>
         <div class="chap-head">
-<h2 class="sec-title"><em>入口与状态：</em>把承诺还给系统</h2>
-        <p class="sec-lead">互斥交给 Agent 判断，默认值交给用户显式选择——入口和状态，都不该替系统做承诺。</p>
+<h2 class="sec-title" data-en="SOLUTION · LOOP"><span class="t-blue">解决方案</span> 05</h2>
+        <p class="sec-lead">交付不是终点：产物归档、反馈结构化、经验沉淀成技能，下一次更快。</p>
         </div>
         <div class="chap-body">
-<div class="chain chain--3">
-          <div class="chain-row">
-            <span class="chain-k"><svg class="chain-ico" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="5.6" r="2.5" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M8 8.1v4.6M5.2 12.7h5.6" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>因为</span>
-            <p class="chain-v">前端硬编码「选了助手就不能传文件 / 用技能」；知识源有 3 个入口，全量用户中仅约 700 人使用且极易选错。首页又自动恢复历史配置、勾选「企业知识」，把用户要用的工具顶掉；模型无输出时仍摆着「复制 / 分享」，任务失败仍有点赞。</p>
-          </div><span class="chain-arrow" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M2.6 8h9M8.6 4.8 12 8l-3.4 3.2" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-          <div class="chain-row">
-            <span class="chain-k"><svg class="chain-ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.6 8h9.2M8.8 4.8 12 8l-3.2 3.2" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>导致</span>
-            <p class="chain-v">任务直接报错，用户无法理解「为什么选了助手就不能传文件」；<b>无感知失败</b>与<b>无效点击</b>同时发生，解释成本高于功能本身，信任被一点点磨掉。</p>
-          </div>
-          <div class="chain-row chain-row--end">
-            <span class="chain-k"><svg class="chain-ico" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="5.2" fill="none" stroke="currentColor" stroke-width="1.4"/><circle cx="8" cy="8" r="2.1" fill="none" stroke="currentColor" stroke-width="1.4"/><circle cx="8" cy="8" r=".95" fill="currentColor"/></svg>所以</span>
-            <p class="chain-v">取消前端硬约束，改由 Agent 做意图识别与冲突消解；三个知识源入口收敛成一个下拉，并支持个人快捷入口。企业知识改为手动触发；Feedback 按任务状态收敛展示前提——无输出不显示复制与分享，失败不显示点赞，分享的对话整组隐藏反馈。</p>
-          </div>
+        <div class="sol-chip">对应策略 · 资产化沉淀与结构化反馈</div><figure class="case-fig">
+          <img src="../assets/product/answer-work/04-task.webp" alt="任务完成后沉淀为个人技能" loading="lazy" decoding="async" width="1800" height="1125" data-zoom>
+          <figcaption>沉淀：任务结算与保存为技能</figcaption>
+        </figure><figure class="case-fig">
+          <img src="../assets/product/answer-work/06-feedback.webp" alt="点踩弹窗两级标签" loading="lazy" decoding="async" width="1800" height="1125" data-zoom>
+          <figcaption>反馈：点踩后追问类型与模块</figcaption>
+        </figure><div class="plan-index"><div class="pi-row"><span class="pi-n">01</span><b>资产化（个人技能）</b><span>结算页「保存为快捷指令」，输入框沉淀成「生成周报_v1」卡片</span><i>能力复用</i></div><div class="pi-row"><span class="pi-n">02</span><b>两级反馈标签</b><span>点踩后强制选「问题类型 + 所属模块」，把情绪变成可定位的问题</span><i>可分发</i></div></div><div class="sol-guard">
+          <div><b>兜底</b><p>保留「仅点踩」轻量通道，无标签也进待定池，避免用户流失。</p></div>
+          <div><b>连锁</b><p>缺结构化反馈，数据无法自动分派到负责人，同类 Badcase 会反复出现。</p></div>
         </div>
-
-        <h3 class="case-sub">两个动作：入口收成一个，状态写成枚举</h3>
-        <div class="cards cards--2">
-          <div class="card">
-            <span class="card-k">动作 01 · 入口</span>
-            <span class="card-t">从「前端拦截」到「Agent 消解」</span>
-            <span class="card-d">先画互斥矩阵（文件 / 指令、skill / 文件、skill / 指令、助手 × 三者），再定两组术语（显式信号 vs 自然语言、Query 优先 vs Tool 优先），最后给路由规则：仅强命中才走子代理直出，其余回主 Agent 校验。</span>
-          </div>
-          <div class="card">
-            <span class="card-k">动作 02 · 状态</span>
-            <span class="card-t">从「隐形默认」到「显式选择」</span>
-            <span class="card-d">企业知识不再自动勾选；无 markdown 输出不显示复制与分享，任务失败不显示点赞，分享出去的对话整组隐藏反馈；点踩在绝大多数状态保留。</span>
-          </div>
-        </div>
-
-        <figure class="case-fig">
-          <img src="../assets/img/answer-route.webp" alt="主 Agent 对文件、技能、指令与助手做冲突消解与路由" loading="lazy" decoding="async" width="1600" height="727" data-zoom>
-          <figcaption>入口：前端不再拦截 · 强命中才走子代理，其余回主 Agent 校验</figcaption>
-        </figure>
-
-        <figure class="case-fig">
-          <img src="../assets/img/answer-taskstates.webp" alt="任务从待处理到成功的主状态与异常、人工出口" loading="lazy" decoding="async" width="1600" height="321" data-zoom>
-          <figcaption>状态：主链路 + 异常分支 + 人的出口 · 失败不是终点</figcaption>
-        </figure>
-
-        <h3 class="case-sub">失败不是终点，是一个有下一步的状态</h3>
-        <div class="cards cards--4">
-          <div class="card">
-            <span class="card-k">授权过期</span>
-            <span class="card-t">就地重新授权</span>
-            <span class="card-d">不用回设置里找，一步回到任务。</span>
-          </div>
-          <div class="card">
-            <span class="card-k">工具失败</span>
-            <span class="card-t">重试，保留已完成步骤</span>
-            <span class="card-d">不从头再跑，长任务不白等。</span>
-          </div>
-          <div class="card">
-            <span class="card-k">结果不可信</span>
-            <span class="card-t">补引用、标不确定</span>
-            <span class="card-d">不假装确定，把判断权交回人。</span>
-          </div>
-          <div class="card">
-            <span class="card-k">任务跑偏</span>
-            <span class="card-t">暂停、改目标，再继续</span>
-            <span class="card-d">不用终止重开，保留上下文。</span>
-          </div>
-        </div>
-        <p class="case-body">恢复不是一句「请重试」，而是一条有顺序的阶梯——重试、重规划、降级、转人工、回滚。完整规则见 <a href="#s19-1">思考与恢复</a>。</p>
         </div>
       </div>
     </section>
-<section class="chap" id="s08">
+
+    <section class="chap" id="exec-eval">
       <div class="container">
-        <div class="chap-mod">04 · 设计目标与策略</div>
+        <div class="chap-mod">// 评测与迭代</div>
         <div class="chap-head">
-<h2 class="sec-title"><em>反馈闭环：</em>把「情绪」变成「可定位的问题」</h2>
-        <p class="sec-lead">反馈的价值不在数量，在于能不能直接分派给一个负责人。</p>
+<h2 class="sec-title" data-en="EVALUATION"><span class="t-blue">评测</span>与迭代</h2>
+        <p class="sec-lead">功能测试由 QA 主责，算法指标由算法团队主责；我负责体验判定标准、用例编写与回归验收。</p>
         </div>
         <div class="chap-body">
-<div class="chain chain--3">
-          <div class="chain-row">
-            <span class="chain-k"><svg class="chain-ico" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="5.6" r="2.5" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M8 8.1v4.6M5.2 12.7h5.6" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>因为</span>
-            <p class="chain-v">用户点踩后大多不填原因，旧流程「场景空值」导致人工分单效率低，这批记录被统一标记「暂不处理」。</p>
-          </div><span class="chain-arrow" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M2.6 8h9M8.6 4.8 12 8l-3.4 3.2" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-          <div class="chain-row">
-            <span class="chain-k"><svg class="chain-ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.6 8h9.2M8.8 4.8 12 8l-3.2 3.2" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>导致</span>
-            <p class="chain-v">反馈等于白收：产品拿不到可迭代的信息，只能凭印象排期，改完之后也无法证明有没有变好。</p>
-          </div>
-          <div class="chain-row chain-row--end">
-            <span class="chain-k"><svg class="chain-ico" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="5.2" fill="none" stroke="currentColor" stroke-width="1.4"/><circle cx="8" cy="8" r="2.1" fill="none" stroke="currentColor" stroke-width="1.4"/><circle cx="8" cy="8" r=".95" fill="currentColor"/></svg>所以</span>
-            <p class="chain-v">标签升级为「问题类型 + 所属模块」<b>两级强制选择</b>，选完自动映射模块跟进人；未选标签提交置灰；后台可配置（草稿 / 发布 / 回滚 / 兜底）。</p>
-          </div>
-        </div>
+        <h3 class="ev-sub">01 · 评测规则</h3>
+        <p class="ev-note">判定标准由我定义，功能测试交 QA、算法指标交算法团队；每条规则都对应一个真实失败模式，而不是通用清单。</p>
+<table class="rt">
+          <thead><tr><th>评测项</th><th>怎么测</th><th>判定标准</th></tr></thead>
+          <tbody>
+            <tr><td>首次上手</td><td>5 名没用过的新用户，只给任务、不给说明</td><td>30 秒内发出第一个任务，全程不问「点哪」</td></tr>
+            <tr><td>失败可恢复</td><td>构造超时、无权限、无结果三类失败</td><td>80% 用户能说出「为什么失败 + 下一步」</td></tr>
+            <tr><td>长任务可见</td><td>跑一个 30 秒以上的自动化任务</td><td>用户能说出进行到哪一步，并知道随时可中止</td></tr>
+            <tr><td>权限可理解</td><td>用无权限账号发起请求</td><td>用户知道缺什么权限、该找谁开</td></tr>
+            <tr><td>满意度</td><td>试点结束发 CSAT / SEQ</td><td>CSAT ≥ 4.0、SEQ ≥ 5.5</td></tr>
+          </tbody>
+        </table>
+        
+        
+        
+        <h3 class="ev-sub ev-sub--mt">02 · 产品迭代</h3>
+        <p class="ev-note">试点 6 周，收到 85 条反馈（点踩 27 / 表单 11 / 访谈 14 / 群聊 33）与 22 个 BUG；按失败模式归并成三类问题，分三轮改。</p>
+        <table class="rt">
+          <thead><tr><th>轮次</th><th>问题</th><th>动作</th><th>结果</th></tr></thead>
+          <tbody>
+            <tr><td>01 · 第 1–2 周</td><td>空态不知道问什么，首次上手要 2 分钟</td><td>空态给 3 个真实任务示例；默认把今天的会议挂进上下文</td><td>30 秒内发出首个任务 62% → 88%</td></tr>
+            <tr><td>02 · 第 3–4 周</td><td>无权限文档打断流程，用户以为「AI 不行」</td><td>就地授权 / 跳过；失败页写清缺什么权限、找谁开</td><td>失败恢复率 55% → 80%</td></tr>
+            <tr><td>03 · 第 5–6 周</td><td>长任务像黑箱，用户不敢离开页面</td><td>玻璃盒：步骤与耗时外显、可暂停；结束提示保存为技能</td><td>长任务完成率 +14pt、CSAT 4.0 → 4.2</td></tr>
+          </tbody>
+        </table>
+        <p class="ev-out">三轮之后：5 个试点团队、近 1000 人；85 条反馈中 61 条进入排期，22 个 BUG 全部修复；同一批评测用例在每次发版前回归。</p>
 
-        <p class="case-body">两轮通用场景问卷，按场景而不是功能设计选项；同时按周汇总点踩、表单、团队、群聊四路反馈。7 月 1–20 日共 <b>85 条</b>（点踩 27 / 表单 11 / 团队 14 / 群聊 33），其中 BUG <b>22 条</b>。四条链路一起看，才拼得出问题现场。</p>
-        <p class="case-body">北极星定为「<b>答案有效率</b>」，拆成三层指标落到质量看板五个专题。反馈处理周报固定统计总量、BUG 数、处理率与负责人排行；产品把「点了没说原因」的记录单独计数，作为下一个动作的输入。</p>
-
-        <figure class="fb-figure">
-          <div class="fb-flow">
-            <div class="fb-left">
-              <div class="fb-row"><span>点踩记录</span><b>27</b></div>
-              <div class="fb-row"><span>用户反馈表</span><b>11</b></div>
-              <div class="fb-row"><span>团队反馈</span><b>14</b></div>
-              <div class="fb-row"><span>群聊反馈</span><b>33</b></div>
-              <div class="fb-row fb-row--total"><span>7.1–7.20 合计</span><b>85</b></div>
-            </div>
-            <div class="fb-arrow" aria-hidden="true">→</div>
-            <div class="fb-mid">
-              <span class="fb-k">STEP 01 / 可定位</span>
-              <span class="fb-t">两级标签</span>
-              <div class="fb-tags">
-                <span class="fb-tag">问题类型</span>
-                <span class="fb-tag--x">×</span>
-                <span class="fb-tag">所属模块</span>
-              </div>
-              <p class="fb-note">选完自动映射跟进人。未选标签，提交按钮置灰；旧版 6 个单层标签退场。后台支持两级标签、主表映射、草稿 / 发布 / 回滚与兜底，调整不再等研发发版。</p>
-            </div>
-            <div class="fb-arrow" aria-hidden="true">→</div>
-            <div class="fb-right">
-              <div class="fb-row"><span>BUG</span><b>22 条</b></div>
-              <div class="fb-row"><span>周报固定统计</span><b>总量 / 处理率</b></div>
-              <div class="fb-row"><span>负责人排行</span><b>按模块</b></div>
-              <p>质量看板 4 个专题：路由 / 回答 / 体验 / 安全，逐段定位问题。</p>
-            </div>
-          </div>
-          <figcaption class="fb-caption">反馈从「收到情绪」变成「收到可定位的问题」；分派自动落到人，标签调整从研发发版降为后台配置。（85 条 / BUG 22 条）</figcaption>
-        </figure>
-
-        <p class="case-body">这些指标怎么变成发布闸门，见 <a href="#s19-2">评测与闸门</a>。</p>
-        </div>
-      </div>
-    </section>
-<section class="chap" id="s10">
-      <div class="container">
-        <div class="chap-mod">04 · 设计目标与策略</div>
-        <div class="chap-head">
-<h2 class="sec-title"><em>机制设计：</em>先画理想体验，再倒推架构</h2>
-        <p class="sec-lead">团队最大的风险不是做错，是把一年前的架构当成边界。</p>
-        </div>
-        <div class="chap-body">
-<div class="chain chain--3">
-          <div class="chain-row">
-            <span class="chain-k"><svg class="chain-ico" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="5.6" r="2.5" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M8 8.1v4.6M5.2 12.7h5.6" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>因为</span>
-            <p class="chain-v">团队长期在现有功能上做正向迭代，把第一版架构当成不可动的约束，评审时大量时间花在理解名词与方案表面。</p>
-          </div><span class="chain-arrow" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M2.6 8h9M8.6 4.8 12 8l-3.4 3.2" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-          <div class="chain-row">
-            <span class="chain-k"><svg class="chain-ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.6 8h9.2M8.8 4.8 12 8l-3.2 3.2" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>导致</span>
-            <p class="chain-v">只优化表面，错过范式级机会；同一类短板（北极星不端到端、多目标冲突、架构易推倒）反复出现，却没人纠正。</p>
-          </div>
-          <div class="chain-row chain-row--end">
-            <span class="chain-k"><svg class="chain-ico" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="5.2" fill="none" stroke="currentColor" stroke-width="1.4"/><circle cx="8" cy="8" r="2.1" fill="none" stroke="currentColor" stroke-width="1.4"/><circle cx="8" cy="8" r=".95" fill="currentColor"/></svg>所以</span>
-            <p class="chain-v">内审推行强制顺序：<b>先画理想链路 → 再推架构 → 最后按技术约束取舍</b>；评审必须带「异常 / 空态 / 阻断 / 进度」四类稿。</p>
-          </div>
-        </div>
-
-        <div class="cards">
-          <div class="card">
-            <span class="card-k">Decision 01</span>
-            <span class="card-t">ReAct Agent + Toolset</span>
-            <span class="card-d">机器人从固定流程改为「思考—调用—观察」循环。</span>
-          </div>
-          <div class="card">
-            <span class="card-k">Decision 02</span>
-            <span class="card-t">子代理工具化</span>
-            <span class="card-d">子代理统一封装为工具（解决方案生成、合规审核等），由主 Agent 调度与校验。</span>
-          </div>
-          <div class="card">
-            <span class="card-k">Decision 03</span>
-            <span class="card-t">三端架构统一</span>
-            <span class="card-d">知识问答三端共用一套链路，Q3 前收敛。</span>
-          </div>
-        </div>
-
-        <p class="case-body">策略要落到架构：机器人重构为 ReAct Agent + Toolset，子代理统一封装为工具，三端知识问答 Q3 前统一。这三项决策不是技术偏好，而是前面六步循环的必要条件。</p>
-        <p class="case-body">一次内审完成 <b>7 个需求</b>评审，并把个案结论沉淀为团队标准（Top 10 意图、准确性优先于完整性、任务路由不显性化）。</p>
-
-        <figure class="case-fig">
-          <img src="../assets/img/answer-architecture.webp" alt="从理想体验推导架构要求与三项架构决策" loading="lazy" decoding="async" width="1600" height="621" data-zoom>
-          <figcaption>架构承接：理想体验 → 架构要求 → 三项决策（ReAct / 工具化 / 三端统一）</figcaption>
-        </figure>
         </div>
       </div>
     </section>
 
-<!-- ================= 05 怎么判断有没有做对 ================= -->
-    <section class="case-part">
-      <div class="container case-part__inner">
-        <div>
-          <span class="case-part__k">DESIGN</span>
-          <div class="case-part__t">做成什么样：五个方案，一套组件</div>
-        </div>
-        <p class="case-part__d">策略逐条落到界面：从主界面开始，五个方案组依次展开。</p>
-      </div>
-    </section>
-
-    <section class="chap" id="s04-map">
-      <div class="container">
-        <div class="chap-mod">04 · 设计目标与策略</div>
-        <h3 class="sub-h" style="margin-top:0">问题、方案与指标，一条不漏</h3>
-        <p class="case-body">01 章提出的四个问题在此逐条对应落点；未落地、未验证的项同样标明。</p>
-
-        <div class="rt-wrap">
-          <table class="rt rt--map">
-            <thead>
-              <tr>
-                <th>01 章提出的问题</th>
-                <th>落在哪个方案</th>
-                <th>看什么指标</th>
-                <th>当前状态</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td>只提效了一个点</td>
-                <td>方案 01 主界面 + 方案 02 入口收敛：材料、技能、助手收进一个输入框</td>
-                <td>首次任务完成率 / 入口误选率</td>
-                <td><i class="dot dot--on"></i>已上线</td>
-              </tr>
-              <tr>
-                <td>知识不回流</td>
-                <td>方案 02 的「最近使用」：用过的资料自动进个人知识库，可跨会话调用</td>
-                <td>知识源复用率 / 二次调用占比</td>
-                <td><i class="dot"></i>待回填</td>
-              </tr>
-              <tr>
-                <td>校验在流程之外</td>
-                <td>方案 01 的合规设计点：生成即校验、越权即提示、全程留痕</td>
-                <td>越权拦截率 / 合规返工率</td>
-                <td><i class="dot dot--on"></i>部分上线</td>
-              </tr>
-              <tr>
-                <td>结果没有验证</td>
-                <td>06 评估闭环 + 方案 04 反馈分派：badcase 进池、修复写回状态规则</td>
-                <td>badcase 关闭率 / 分派准确率</td>
-                <td><i class="dot dot--on"></i>已埋点</td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-      </div>
-    </section>
-
-    <section class="chap" id="s12">
-      <div class="container">
-        <div class="chap-mod">05 · 设计方案展示</div>
-        <div class="chap-head">
-<h2 class="sec-title"><em>主界面：</em>一个输入框，装下所有信号</h2>
-        <p class="sec-lead">入口只有一个：文件、技能、助手与自然语言共用一个输入框，路由由系统完成。</p>
-        </div>
-        <div class="chap-body">
-<div class="plan-meta">
-          <div><span class="pm-ico"><svg class="pm-svg" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/></svg>回指目标</span><b>G1 降低入口选择成本</b></div>
-          <div><span class="pm-ico"><svg class="pm-svg" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></svg>采用策略</span><b>S1 信号化输入替代场景选择</b></div>
-          <div><span class="pm-ico"><svg class="pm-svg" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4l8 4-8 4-8-4z"/><path d="M4 12l8 4 8-4"/><path d="M4 16l8 4 8-4"/></svg>覆盖场景</span><b>群聊 / 会议 / 问数 / 技能</b></div>
-          <div><span class="pm-ico"><svg class="pm-svg" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 15l11-11 5 5-11 11z"/><path d="M9 8l2 2"/><path d="M12 5l2 2"/></svg>验证指标</span><b>入口误选率 / 首次任务完成率</b></div>
-        </div>
-
-        <figure class="case-fig">
-          <img src="../assets/product/answer-work/09-input.webp?v=20261111" alt="一个输入框：用 / 唤起本地文件、智能体、WeLink 文档、表格、联系人与群" loading="lazy" decoding="async" width="1800" height="1125" data-zoom>
-          <figcaption>一个输入框：输入 / 唤起所有信号，选完即挂到当前任务</figcaption>
-        </figure>
-
-        <div class="anno">
-          <div class="anno-item">
-            <span class="anno-n">1</span>
-            <div class="anno-t">输入即入口</div>
-            <div class="anno-d">一个输入框，用 / 唤起本地文件、智能体、WeLink 文档、表格、联系人与群；不用先判断自己属于哪一类。</div>
-          </div>
-          <div class="anno-item">
-            <span class="anno-n">2</span>
-            <div class="anno-t">先选信号，不先选场景</div>
-            <div class="anno-d">知识源、技能、助手都是输入的一部分；任务类型仍由 query 决定，冲突交给 Agent 判断。</div>
-          </div>
-          <div class="anno-item">
-            <span class="anno-n">3</span>
-            <div class="anno-t">路由不显性化</div>
-            <div class="anno-d">用户不需要知道背后调了哪个 Agent；系统只回一行「已分派 · 知识中心」，答案里带来源。</div>
-          </div>
-        </div>
-
-        <h3 class="case-sub">两个高频场景</h3>
-        <div class="fig-2">
-          <figure class="case-fig">
-            <img src="../assets/product/answer-work/01-knowledge.webp?v=20261111" alt="知识问答与引用角注" loading="lazy" decoding="async" width="1800" height="1125" data-zoom>
-            <figcaption>查资料：回答带引用角注，参考来源可展开，点踩留在反馈区</figcaption>
-          </figure>
-          <figure class="case-fig">
-            <img src="../assets/product/answer-work/02-preview.webp?v=20261111" alt="对话与产物预览同屏" loading="lazy" decoding="async" width="1800" height="1125" data-zoom>
-            <figcaption>写内容：对话与产物同屏，可切换预览 / 代码、全屏查看</figcaption>
-          </figure>
-        </div>
-
-        <div class="plan-sign">
-          <span class="plan-sign__k">签名细节 01 · 信号挂载与互斥消解</span>
-          <b>同时挂两个冲突信号时，不弹报错，而是提示「已优先使用知识中心，可切换」。</b>
-          <p>互斥由前端拦截改为系统消解：用户无需预判冲突，出错可一步改回。优先级以可读文案呈现，不用红字警告。<span class="ph-tag">待补：三态截图</span></p>
-        </div>
-
-        <dl class="plan-rows">
-          <div><dt>合规</dt><dd>生成时即做权限与敏感信息校验：越权项直接提示并给申请路径，全过程留痕，不再等生成完再送审</dd></div>
-          <div><dt>兜底</dt><dd>旧入口保留跳转，误选后一键回到原路径</dd></div>
-          <div><dt>连锁</dt><dd>选错一次就不再信任 → 入口必须收敛，否则改一处失效一处</dd></div>
-          <div><dt>还考虑过</dt><dd>保留三入口 + 新手引导，因用户仍需先判断「数据在哪」而放弃</dd></div>
-        </dl>
-        </div>
-      </div>
-    </section>
-
-    <!-- ================= 09 方案 02 入口收敛 ================= -->
-    <section class="chap" id="s13">
-      <div class="container">
-        <div class="chap-mod">05 · 设计方案展示</div>
-        <div class="chap-head">
-<h2 class="sec-title"><em>入口收敛：</em>三个入口，收成一个下拉</h2>
-        <p class="sec-lead">入口选择从用户手上收回：知识源属于输入，不属于场景。</p>
-        </div>
-        <div class="chap-body">
-<div class="plan-meta">
-          <div><span class="pm-ico"><svg class="pm-svg" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/></svg>回指目标</span><b>G1 降低入口选择成本</b></div>
-          <div><span class="pm-ico"><svg class="pm-svg" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></svg>采用策略</span><b>S1 信号化输入 + S6 组件规范</b></div>
-          <div><span class="pm-ico"><svg class="pm-svg" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4l8 4-8 4-8-4z"/><path d="M4 12l8 4 8-4"/><path d="M4 16l8 4 8-4"/></svg>覆盖场景</span><b>全场景（入口层）</b></div>
-          <div><span class="pm-ico"><svg class="pm-svg" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 15l11-11 5 5-11 11z"/><path d="M9 8l2 2"/><path d="M12 5l2 2"/></svg>验证指标</span><b>入口点击分布 / 误选率</b></div>
-        </div>
-
-        <figure class="case-fig">
-          <img src="../assets/product/answer-work/07-entry.webp?v=20261111" alt="三个入口收成一个知识源下拉：知识中心、WeLink 文档、联网搜索" loading="lazy" decoding="async" width="1800" height="1125" data-zoom>
-          <figcaption>知识源下拉：知识中心 / WeLink 文档 / 联网搜索，按来源分组</figcaption>
-        </figure>
-
-        <div class="anno">
-          <div class="anno-item">
-            <span class="anno-n">1</span>
-            <div class="anno-t">知识源是输入的一部分</div>
-            <div class="anno-d">不再是「先选场景，再选知识源」；在输入框里加一个 chip，任务类型仍由 query 决定。</div>
-          </div>
-          <div class="anno-item">
-            <span class="anno-n">2</span>
-            <div class="anno-t">一个下拉承接三个旧入口</div>
-            <div class="anno-d">企业知识 / 知识中心 / WeLink / 群聊 / 数据平台按来源分组，但共用同一个入口与同一套权限。</div>
-          </div>
-          <div class="anno-item">
-            <span class="anno-n">3</span>
-            <div class="anno-t">来源与权限一起可见</div>
-            <div class="anno-d">每个来源显示可见数量（知识中心 180 / WeLink 文档 4），权限跟着账号走，不需要额外申请。</div>
-          </div>
-        </div>
-
-        <p class="case-body">先用最低成本的交互调整（1 周内上线），不重构整个信息架构；入口从三个收敛为一个，用户不再需要在入口层做判断。</p>
-
-        <div class="plan-sign">
-          <span class="plan-sign__k">签名细节 02 · 知识源权限预检</span>
-          <b>选中知识源即显示「可见 128 篇」，越权项置灰并给出申请路径。</b>
-          <p>可见性提前到选择之前：权限是选项的一部分，不是报错信息。<span class="ph-tag">待补：下拉三态</span></p>
-        </div>
-
-        <dl class="plan-rows">
-          <div><dt>记忆</dt><dd>下拉里的「最近使用」不是快捷方式，而是知识回流的入口：用过的资料自动进个人知识库，下次直接调用，不再从零找</dd></div>
-          <div><dt>兜底</dt><dd>旧入口仍可直达；下拉记住最近一次选择</dd></div>
-          <div><dt>连锁</dt><dd>权限不可见 → 用户不敢选 → 退回默认入口，收敛失效</dd></div>
-          <div><dt>还考虑过</dt><dd>把三个入口合成一个设置页，因切换成本更高、路径更深而放弃</dd></div>
-        </dl>
-        </div>
-      </div>
-    </section>
-
-    <!-- ================= 10 方案 03 看回放 ================= -->
-    <section class="chap" id="s15">
-      <div class="container">
-        <div class="chap-mod">05 · 设计方案展示</div>
-        <div class="chap-head">
-<h2 class="sec-title"><em>任务回放：</em>把任务能力，演一遍给用户看</h2>
-        <p class="sec-lead">用 10–20 秒回放替代产品介绍文案，降低理解成本。</p>
-        </div>
-        <div class="chap-body">
-<div class="plan-meta">
-          <div><span class="pm-ico"><svg class="pm-svg" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/></svg>回指目标</span><b>G2 让任务过程可理解、可干预</b></div>
-          <div><span class="pm-ico"><svg class="pm-svg" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></svg>采用策略</span><b>S2 状态化交互 + 过程外显</b></div>
-          <div><span class="pm-ico"><svg class="pm-svg" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4l8 4-8 4-8-4z"/><path d="M4 12l8 4 8-4"/><path d="M4 16l8 4 8-4"/></svg>覆盖场景</span><b>自动化 / 会议洞察</b></div>
-          <div><span class="pm-ico"><svg class="pm-svg" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 15l11-11 5 5-11 11z"/><path d="M9 8l2 2"/><path d="M12 5l2 2"/></svg>验证指标</span><b>回放观看完成率 / 首次任务启动率</b></div>
-        </div>
-
-        <div class="shot shot--replay">
-          <div class="ui" style="height:100%">
-            <div class="ui-bar"><span class="ui-dot"></span><span class="ui-dot"></span><span class="ui-dot"></span><span class="ui-bar-t">首页 · 优质案例</span><span class="ui-bar-r">06 CASES</span></div>
-            <div class="ui-cases">
-              <div class="ui-case">
-                <div class="ui-case-hd">REPLAY 00:14</div>
-                <div class="ui-case-bd">
-                  <div class="ui-case-t">写一份部门周报</div>
-                  <div class="ui-case-m">数据分析 · 文档生成</div>
-                  <div class="ui-case-acts"><span class="ui-btn ui-btn--sm">看回放</span><span class="ui-btn ui-btn--sm">做同款</span></div>
-                </div>
-              </div>
-              <div class="ui-case">
-                <div class="ui-case-hd">REPLAY 00:18</div>
-                <div class="ui-case-bd">
-                  <div class="ui-case-t">总结昨天会议结论</div>
-                  <div class="ui-case-m">会议洞察 · 待办</div>
-                  <div class="ui-case-acts"><span class="ui-btn ui-btn--sm">看回放</span><span class="ui-btn ui-btn--sm">做同款</span></div>
-                </div>
-              </div>
-              <div class="ui-case">
-                <div class="ui-case-hd">REPLAY 00:11</div>
-                <div class="ui-case-bd">
-                  <div class="ui-case-t">7 天群聊问题汇总</div>
-                  <div class="ui-case-m">知识问答 · 表格</div>
-                  <div class="ui-case-acts"><span class="ui-btn ui-btn--sm">看回放</span><span class="ui-btn ui-btn--sm">做同款</span></div>
-                </div>
-              </div>
-            </div>
-            <div class="ui-replay">
-              <div class="ui-replay-head"><b>回放：写一份部门周报</b><span>00:07 / 00:14 · 不消耗 TOKEN</span></div>
-              <div class="ui-steps">
-                <div class="ui-step"><b>STEP 01</b>理解意图，确认数据范围</div>
-                <div class="ui-step"><b>STEP 02</b>调用数据平台，取 6 个指标</div>
-                <div class="ui-step"><b>STEP 03</b>生成周报结构与图表</div>
-                <div class="ui-step"><b>STEP 04</b>输出文档，可转待办</div>
-              </div>
-              <div class="ui-progress"></div>
-              <div style="display:flex;align-items:center;gap:10px;margin-top:auto">
-                <span class="ui-btn ui-btn--sm">重播</span>
-                <span class="ui-btn ui-btn--sm">查看完整对话</span>
-                <span class="ui-btn ui-btn--primary ui-btn--sm" style="margin-left:auto">做同款</span>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <div class="anno">
-          <div class="anno-item">
-            <span class="anno-n">1</span>
-            <div class="anno-t">用「结果」当广告，不用文案</div>
-            <div class="anno-d">三张案例卡就是三个真实任务：写周报、会议洞察、群聊汇总——都是「每周都要做一次」的高频事。</div>
-          </div>
-          <div class="anno-item">
-            <span class="anno-n">2</span>
-            <div class="anno-t">四步分镜，10–20 秒说完</div>
-            <div class="anno-d">节奏 = 总时长 ÷ step 数；内容固定、无随机、不消耗 Token，才能「每次看都一样」。</div>
-          </div>
-          <div class="anno-item">
-            <span class="anno-n">3</span>
-            <div class="anno-t">看懂了就让他直接做</div>
-            <div class="anno-d">「做同款」带入原始 query 发起真实生成；埋点 case_card_click → replay_start → do_same_start，量出从看到用的转化。</div>
-          </div>
-        </div>
-
-        <div class="pills">
-          <span class="pill">稳定无随机</span>
-          <span class="pill">不消耗 Token</span>
-          <span class="pill">10–20 秒看完</span>
-          <span class="pill">观感真实</span>
-        </div>
-
-        <figure class="case-fig">
-          <img src="../assets/product/answer-work/05-process.webp?v=20261111" alt="任务执行过程中的深度思考、技能、命令与子智能体" loading="lazy" decoding="async" width="1800" height="1125" data-zoom>
-          <figcaption>跑任务：处理过程逐条外显，顶部同步耗时、技能与文档调用量</figcaption>
-        </figure>
-        <p class="case-body">长任务最怕黑箱：不知道跑到哪、失败为什么、下一步做什么。处理过程被摊平成一行行可展开的记录——深度思考、使用技能、执行命令、阅读文件、使用子智能体、浏览网页；任务面板显示 3/4 步与耗时。</p>
-
-        <div class="plan-sign">
-          <span class="plan-sign__k">签名细节 03 · 过程外显的时机</span>
-          <b>超过 8 秒才出步骤条，避免短任务闪烁；失败卡第一句写「已保留前两步结果」。</b>
-          <p>进度出现时机需要权衡：过早像卡顿，过晚像黑箱。时长阈值与失败文案属于设计决策，不交给工程默认值。<span class="ph-tag">待补：时间轴三帧</span></p>
-        </div>
-
-        <dl class="plan-rows">
-          <div><dt>兜底</dt><dd>可跳过回放直接开始，回放不阻塞任务</dd></div>
-          <div><dt>连锁</dt><dd>回放过长会劝退 → 上限 10–20 秒，超时自动分段</dd></div>
-          <div><dt>还考虑过</dt><dd>用静态图文示例替代回放，因无法体现「过程」而放弃</dd></div>
-        </dl>
-        </div>
-      </div>
-    </section>
-
-    <!-- ================= 11 方案 04 反馈标签 ================= -->
-    <section class="chap" id="s16">
-      <div class="container">
-        <div class="chap-mod">05 · 设计方案展示</div>
-        <div class="chap-head">
-<h2 class="sec-title"><em>反馈标签：</em>点踩之后，多问一句</h2>
-        <p class="sec-lead">不要求用户写长文本，只需选择类型；附件与日志自动附带。</p>
-        </div>
-        <div class="chap-body">
-<div class="plan-meta">
-          <div><span class="pm-ico"><svg class="pm-svg" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/></svg>回指目标</span><b>G5 让反馈可定位、可分派</b></div>
-          <div><span class="pm-ico"><svg class="pm-svg" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></svg>采用策略</span><b>S5 两级标签 + 自动分派</b></div>
-          <div><span class="pm-ico"><svg class="pm-svg" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4l8 4-8 4-8-4z"/><path d="M4 12l8 4 8-4"/><path d="M4 16l8 4 8-4"/></svg>覆盖场景</span><b>全场景</b></div>
-          <div><span class="pm-ico"><svg class="pm-svg" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 15l11-11 5 5-11 11z"/><path d="M9 8l2 2"/><path d="M12 5l2 2"/></svg>验证指标</span><b>反馈提交率 / 分派准确率</b></div>
-        </div>
-
-        <figure class="case-fig">
-          <img src="../assets/product/answer-work/06-feedback.webp?v=20261111" alt="点踩之后的反馈弹窗：选择问题类型，自动附带日志与会话" loading="lazy" decoding="async" width="1800" height="1125" data-zoom>
-          <figcaption>点踩之后：先选类型，再自动带上日志与会话</figcaption>
-        </figure>
-
-        <div class="anno">
-          <div class="anno-item">
-            <span class="anno-n">1</span>
-            <div class="anno-t">类型先分流</div>
-            <div class="anno-d">技术问题、产品建议、使用咨询——先归大类，不让用户判断该找谁。</div>
-          </div>
-          <div class="anno-item">
-            <span class="anno-n">2</span>
-            <div class="anno-t">证据自动带上</div>
-            <div class="anno-d">最近 24 小时本地日志脱敏打包，连同当前会话 ID 一起提交，研发可直接复现。</div>
-          </div>
-          <div class="anno-item">
-            <span class="anno-n">3</span>
-            <div class="anno-t">后台再做两级分派</div>
-            <div class="anno-d">提交后进入「问题类型 × 所属模块」与自动分派；修复后回归通过才算关闭（见「迭代闭环」）。</div>
-          </div>
-        </div>
-
-        <p class="case-body">反馈从「收到情绪」变成「收到可定位的问题」，并自动分派到人；标签调整从「研发发版」降为「后台配置」——草稿 / 发布 / 回滚 / 兜底，异常时回退到最近有效版本。</p>
-
-        <div class="plan-sign">
-          <span class="plan-sign__k">签名细节 04 · 两级标签树</span>
-          <b>一级 6 类、二级动态 3 个；未选二级时提交置灰，但保留「只点踩」的轻量通道。</b>
-          <p>门槛与反馈量是一对矛盾：全放开分不动，全卡死没人填。折中是「主通道严格、旁路极简」，两条路都通。<span class="ph-tag">待补：标签清单</span></p>
-        </div>
-
-        <dl class="plan-rows">
-          <div><dt>兜底</dt><dd>只点踩不填也能提交，进入弱分派队列</dd></div>
-          <div><dt>连锁</dt><dd>门槛过高 → 反馈量骤降 → 分派更不准，形成负循环</dd></div>
-          <div><dt>还考虑过</dt><dd>强制填写原因，因会拉低反馈率而放弃</dd></div>
-        </dl>
-        </div>
-      </div>
-    </section>
-
-    <!-- ================= 12 方案 05 体系 ================= -->
-    <section class="chap" id="s18">
-      <div class="container">
-        <div class="chap-mod">05 · 设计方案展示</div>
-        <div class="chap-head">
-<h2 class="sec-title"><em>体系设计：</em>四层架构，七步工作流</h2>
-        <p class="sec-lead">单场景好用不够，还要可扩展、可预期、可恢复。</p>
-        </div>
-        <div class="chap-body">
-<div class="plan-meta">
-          <div><span class="pm-ico"><svg class="pm-svg" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/></svg>回指目标</span><b>横向目标（G1–G5 都依赖）</b></div>
-          <div><span class="pm-ico"><svg class="pm-svg" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></svg>采用策略</span><b>S6 四层架构 + 组件规范</b></div>
-          <div><span class="pm-ico"><svg class="pm-svg" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4l8 4-8 4-8-4z"/><path d="M4 12l8 4 8-4"/><path d="M4 16l8 4 8-4"/></svg>覆盖场景</span><b>全场景（体系层）</b></div>
-          <div><span class="pm-ico"><svg class="pm-svg" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 15l11-11 5 5-11 11z"/><path d="M9 8l2 2"/><path d="M12 5l2 2"/></svg>验证指标</span><b>组件复用率 / 走查红点数</b></div>
-        </div>
-
-        <h3 class="case-sub">四层架构：层间只传四类东西</h3>
-        <p class="case-body">把界面拆开看，Answer 不是一排功能的集合，而是四层接力：入口收集信号、主 Agent 编排、能力层执行、支撑层兜底。层间只传四类东西：信号、指令、结果、事件。</p>
-        <figure class="case-fig">
-          <img src="../assets/img/answer-arch.webp" alt="Answer 的入口层、编排层、能力层与支撑层" loading="lazy" decoding="async" width="1600" height="633" data-zoom>
-          <figcaption>模块架构：入口 / 编排 / 能力 / 支撑四层 · 层间只传信号、指令、结果、事件</figcaption>
-        </figure>
-        <h3 class="case-sub">七步工作流：一个 ReAct 循环</h3>
-        <p class="case-body">策略层的六步循环，落到系统里是七步：收信号、判意图、装配上下文、定计划、执行循环、校验、输出与回流。第 5 步会回到第 4 步反复循环——这也是 ReAct Agent 与「一次问答」最大的区别。</p>
-        <figure class="case-fig">
-          <img src="../assets/img/answer-agent.webp" alt="Agent 七步工作流与三层调用栈" loading="lazy" decoding="async" width="1600" height="697" data-zoom>
-          <figcaption>工作流：七步 + 一个 ReAct 循环 · 三层调用栈与三个闸门</figcaption>
-        </figure>
-        <p class="case-body">同一套工作流，入口不同，路由分五类：直答、调技能、派子智能体、拆任务、定时。</p>
-        <p class="case-body">以一次真实任务为例：主 Agent 调用技能「每周工作总结」→ 执行 WeLink 命令拉日历 → 读 3 个文件 → 派子智能体「智能问数」分析 → 浏览网页补信息 → 主 Agent 合成周报；任务面板同步显示 3/4 步。</p>
-
-        <h3 class="case-sub">协同与沉淀：从一句话到一张任务卡</h3>
-        <p class="case-body">自动化任务把输入框、主 Agent、技能、任务面板、通知、反馈串成一条长链路，最能说明模块之间怎么交接。从一句自然语言到一张可暂停的任务卡，中间要过五个环节：描述、成单、调度、执行、回流。</p>
-        <figure class="case-fig">
-          <img src="../assets/img/answer-collab.webp" alt="自动化任务从描述、成单、调度、执行到回流的链路" loading="lazy" decoding="async" width="1600" height="402" data-zoom>
-          <figcaption>协同链路：自然语言 → 任务配置 → 定时触发 → 任务对话 → 结果推送 / 失败重试</figcaption>
-        </figure>
-        <p class="case-body">靠三条规则：单一编排者、上下文随任务、失败有着落；失败分支与评测口径见 <a href="#s19-1">思考与恢复</a> / <a href="#s19-2">评测与闸门</a>。</p>
-
-        <div class="plan-sign">
-          <span class="plan-sign__k">签名细节 05 · 组件规格卡</span>
-          <b>先写状态表（默认 / 加载 / 空 / 失败 / 需确认 / 阻断），再出视觉；每个组件标注 token 绑定与使用禁忌。</b>
-          <p>状态表是组件的地基：没有它，同一个「任务卡」在五个页面会长出五种失败态。<span class="ph-tag">待补：规格卡</span></p>
-        </div>
-
-        <dl class="plan-rows">
-          <div><dt>兜底</dt><dd>旧组件保留一版过渡，按页面逐步替换</dd></div>
-          <div><dt>连锁</dt><dd>组件爆炸 → 维护成本上升 → 需要准入规则与淘汰机制</dd></div>
-          <div><dt>还考虑过</dt><dd>按业务线各自建组件，因跨场景一致性无法保证而放弃</dd></div>
-        </dl>
-        </div>
-      </div>
-    </section>
+    
 
     <section class="chap" id="s21">
       <div class="container">
-        <div class="chap-mod">06 · 项目成果</div>
+        <div class="chap-mod">// 项目成果</div>
         <div class="chap-head">
-<h2 class="sec-title"><em>上线之后：</em>哪些真的变了，哪些还只是纸面</h2>
-        <p class="sec-lead">结果分三层：用户可感知的变化、产品侧的结构、团队可复用的资产。只写能对上的数字，其余标注待补。</p>
+<h2 class="sec-title" data-en="OUTCOMES"><span class="t-blue">项目</span>成果</h2>
+        <p class="sec-lead">能对上的数字写在这里；未回填的标「待补」，不拿过程当结果。</p>
         </div>
         <div class="chap-body">
-<div class="outcome-grid">
-          <div class="outcome"><span class="ok">用户侧</span><b>入口 3→1</b><p>失败有下一步，反馈能定位到具体环节，而不是「不好用」。</p></div>
-          <div class="outcome"><span class="ok">产品侧</span><b>从文档生成到工作入口</b><p>四层架构、七步工作流、四层评测，形成可复用的产品骨架。</p></div>
-          <div class="outcome"><span class="ok">团队侧</span><b>三样方法沉淀</b><p>评测集、恢复阶梯、badcase 闭环——从个人经验变成团队流程。</p></div>
+<div class="plan-index"><div class="pi-row"><span class="pi-n">01</span><b>会议洞察</b><span>纪要产出从 2 小时降到 5 分钟</span><i>5 段流程</i></div><div class="pi-row"><span class="pi-n">02</span><b>个人待办</b><span>四类来源自动汇聚，按日推送</span><i>4 段流程</i></div><div class="pi-row"><span class="pi-n">03</span><b>知识问答与方案生成</b><span>入口 3→1，方案带引用可溯源</span><i>6 段流程</i></div><div class="pi-row"><span class="pi-n">04</span><b>技能库</b><span>个人用法沉淀为可安装、可更新的技能</span><i>5 段流程</i></div><div class="pi-row"><span class="pi-n">05</span><b>自动化任务</b><span>定时执行，过程可见，失败可恢复</span><i>4 段流程</i></div></div>
+        <div class="res-para">
+          <h3 class="ev-sub ev-sub--mt">设计范式</h3>
+          <p class="ev-note">五个场景跑下来，能沉淀成规则的部分只有三句话——它们决定新场景怎么设计，而不是每次重新讨论。</p>
+          <div class="plan-index">
+          <div class="pi-row"><span class="pi-n">01</span><b>入口不替用户做承诺</b><span>能做与不能做写在入口上；做不到的事，界面上不出现</span><i>原则</i></div>
+          <div class="pi-row"><span class="pi-n">02</span><b>状态诚实</b><span>加载、等待、失败、需确认各有明确表达，不用「正在生成」盖住所有过程</span><i>原则</i></div>
+          <div class="pi-row"><span class="pi-n">03</span><b>失败必须有下一步</b><span>重试、重规划、转人工、撤回，四选一，不留死路</span><i>原则</i></div>
         </div>
-
-        <h3 class="sub-h">三样能被人接着用的东西</h3>
-        <div class="asset-grid">
-          <div class="asset">
-            <span class="asset-k">设计体系</span>
-            <h3>45 个组件，先定状态再定样式</h3>
-            <p>四层架构 + 七步工作流；每个组件先写状态表（默认 / 加载 / 空 / 失败 / 需确认 / 阻断），再出视觉。</p>
-            <div class="ph">
-              <div class="ph__k">占位 · 待补素材</div>
-              <div class="ph__body">组件规格卡：anatomy 标注 + 6 个状态缩略（默认 / 加载 / 空 / 失败 / 需确认 / 阻断）+ token 绑定表 + 使用禁忌</div>
-            </div>
-          </div>
-          <div class="asset">
-            <span class="asset-k">走查矩阵</span>
-            <h3>9 个场景 × 12 个术语</h3>
-            <p>上线前做了一次跨场景走查，红点标出不一致处，改前 / 改后各一列——一致性不靠感觉，靠矩阵。</p>
-            <div class="ph">
-              <div class="ph__k">占位 · 走查矩阵（示意，非真实数据）</div>
-              <div class="ph-matrix"><i></i><i></i><i></i><i></i><i></i><i class="is-bad"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="is-bad"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="is-bad"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="is-bad"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-              <div class="ph-legend">红点 = 术语或状态不一致，需统一；实际为 9 场景 × 12 术语</div>
-            </div>
-          </div>
-          <div class="asset">
-            <span class="asset-k">反馈闭环</span>
-            <h3>85 条反馈，22 条 BUG</h3>
-            <p>点踩 27 / 表单 11 / 团队 14 / 群聊 33；分派到具体场景后进 badcase 池，修复要写回状态规则。</p>
-            <div class="ph">
-              <div class="ph__k">占位 · 待补素材</div>
-              <div class="ph__body">10 条反馈表：每条一行 · 场景 / 原声摘要 / 分派对象 / 处理结果 / 是否回归</div>
-            </div>
-          </div>
+        <p class="case-body">规则落成资产：<b>45 个组件</b>（含引用角注、任务进度、授权卡片、反馈标签）、<b>六态状态表</b>（默认 / 加载 / 空 / 失败 / 需确认 / 阻断）、<b>9 场景 × 12 术语</b>的一致性矩阵。</p>
         </div>
-
-
-        <h3 class="sub-h">怎么验证：从「能不能用」到「愿不愿意再用」</h3>
-        <p class="case-body">功能测试由 QA 主责，算法指标由算法团队主责；我以体验设计身份<b>辅助测试</b>，负责判定标准、评测用例与回归验收。</p>
-
-        <div class="rt-wrap">
-          <table class="rt rt--ux">
-            <thead>
-              <tr>
-                <th>评测项</th>
-                <th>怎么测</th>
-                <th>判定标准</th>
-                <th>看什么</th>
-                <th>谁主责</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td>首次上手</td>
-                <td>招募 5 名没用过的新用户，只给任务、不给说明</td>
-                <td>30 秒内发出第一个任务，全程不问「该点哪」</td>
-                <td>首次任务完成率 / 求助次数</td>
-                <td>设计主责</td>
-              </tr>
-              <tr>
-                <td>入口不选错</td>
-                <td>6 个真实任务，观察是否先找系统再提问</td>
-                <td>误选率低于基线，选错后能一步改回</td>
-                <td>入口误选率 / 回退步数</td>
-                <td>设计主责</td>
-              </tr>
-              <tr>
-                <td>失败可恢复</td>
-                <td>构造超时、无权限、无结果三类失败，让用户处置</td>
-                <td>80% 用户能说出「为什么失败 + 下一步」</td>
-                <td>恢复成功率 / 平均恢复步数</td>
-                <td>设计主责，研发造数</td>
-              </tr>
-              <tr>
-                <td>长任务可见</td>
-                <td>跑一个 30 秒以上的自动化任务</td>
-                <td>用户能说出进行到哪一步，并能随时中止</td>
-                <td>中断率 / 进度误读率</td>
-                <td>设计主责</td>
-              </tr>
-              <tr>
-                <td>权限可理解</td>
-                <td>用无权限账号发起请求</td>
-                <td>用户知道缺什么权限、找谁开</td>
-                <td>越权后的自助解决率</td>
-                <td>设计 + 安全共建</td>
-              </tr>
-              <tr>
-                <td>文案可判断</td>
-                <td>确认点文案给 5 人读，问「你会不会点」</td>
-                <td>理解一致率 ≥ 90%，没有「以为是别的意思」</td>
-                <td>文案理解一致率</td>
-                <td>设计主责</td>
-              </tr>
-              <tr>
-                <td>撤回可找到</td>
-                <td>提交后 30 秒内要求撤销</td>
-                <td>5 秒内找到撤回入口，撤回后状态可确认</td>
-                <td>撤回成功率 / 撤回耗时</td>
-                <td>设计主责</td>
-              </tr>
-              <tr>
-                <td>反馈能分派</td>
-                <td>点踩后选类型，核对后台分派结果</td>
-                <td>一级类型选对率 ≥ 70%，能自动落到场景</td>
-                <td>分派准确率</td>
-                <td>设计 + 产品</td>
-              </tr>
-              <tr>
-                <td>满意度</td>
-                <td>任务结束时即时问卷：CSAT 5 分制 + 难易度 SEQ 7 分制</td>
-                <td>CSAT ≥ 4.0，SEQ ≥ 5.5</td>
-                <td>分场景满意度</td>
-                <td>设计出题，数据组出数</td>
-              </tr>
-              <tr>
-                <td>信任与负担</td>
-                <td>7 人小样本：信任量表 4 题 + NASA-TLX 简版 3 题</td>
-                <td>信任分 ≥ 3.8 / 5，认知负荷不高于 60</td>
-                <td>信任分 / 负荷分</td>
-                <td>设计主责</td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-
-        <h3 class="sub-h">三层评估，用的方法不一样</h3>
-        <div class="evals">
-          <div class="eval-card">
-            <span class="step">01 · 设计阶段</span>
-            <h3>走查与可用性测试</h3>
-            <p>7 次需求内审 + 跨场景走查矩阵 + 5 人可用性测试，产出「体验问题清单」，按影响面排序。</p>
-          </div>
-          <div class="eval-card">
-            <span class="step">02 · 上线初期</span>
-            <h3>埋点、反馈与满意度</h3>
-            <p>85 条反馈（点踩 27 / 表单 11 / 团队 14 / 群聊 33）、22 条 BUG；配合 CSAT / SEQ 看体验趋势。</p>
-          </div>
-          <div class="eval-card">
-            <span class="step">03 · 上线之后</span>
-            <h3>回归与复发</h3>
-            <p>体验类 badcase 进回归清单，修复要写回状态规则；同类问题复发，就退回设计阶段重判。</p>
-          </div>
-        </div>
-
-        <h3 class="sub-h">设计动作和指标，一条一条对</h3>
-        <p class="sec-lead">这一章记录每条动作对应什么机制、看哪个指标、现在验到哪一步——没验到的就写没验到。</p>
-
-        <div class="rt-wrap">
-          <table class="rt">
-            <thead>
-              <tr>
-                <th>设计动作</th>
-                <th>机制</th>
-                <th>对应指标</th>
-                <th>当前状态</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td>S1 入口收敛</td>
-                <td>知识源下拉 + 互斥消解</td>
-                <td>入口误选率 / 首次任务完成率</td>
-                <td><i class="dot dot--on"></i>已埋点</td>
-              </tr>
-              <tr>
-                <td>S2 状态化交互</td>
-                <td>步骤条 + 任务卡</td>
-                <td>任务完成率 / 平均恢复步数</td>
-                <td><i class="dot dot--on"></i>已埋点</td>
-              </tr>
-              <tr>
-                <td>S3 可校验可撤回</td>
-                <td>引用角注 + 低置信标注 + 撤回窗口</td>
-                <td>引用覆盖率 / 采信率</td>
-                <td><i class="dot"></i>待回填</td>
-              </tr>
-              <tr>
-                <td>S4 恢复阶梯</td>
-                <td>五个出口按成功率排序</td>
-                <td>重试成功率 / 转人工率</td>
-                <td><i class="dot"></i>待回填</td>
-              </tr>
-              <tr>
-                <td>S5 反馈分派</td>
-                <td>两级标签 + badcase 池</td>
-                <td>分派准确率 / badcase 关闭率</td>
-                <td><i class="dot"></i>待回填</td>
-              </tr>
-              <tr>
-                <td>负结果</td>
-                <td>一个没达到预期的方案及修正</td>
-                <td>【待补】</td>
-                <td>【待补】</td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-
-        
-
-        <div class="todo">
-          <b>待补素材</b>
-          <ul>
-            <li>每个指标的基线值；没有基线就写「基线待补，先定义口径」</li>
-            <li>问卷数据（权限未读取，暂不做定量承诺）</li>
-            <li>一条负结果，或「待验证假设 + 验证计划」</li>
-          </ul>
-        </div>
-    
-    
-        <p class="case-body">这一页的价值不在数字，在<b>顺序</b>：需求先分级，目标才收敛；目标定了，策略才有依据；策略落成方案，方案再回指指标。任何一环断开，作品集就变成了「我做了很多界面」。</p>
-        <h3 class="sub-h">辅助参考：功能与算法评测（QA 与算法主责）</h3>
-        <p class="case-body">以下内容由 QA 与算法团队主持；我参与体验判定与回归验收，此处仅说明设计标准的对接方式。</p>
-
-        <h3 class="case-sub" id="s19-1">思考与恢复：失败时，下一步是什么</h3>
-        <p class="case-body">ReAct 不是让模型自由发挥：每一步都要有观察、校验和停止条件。计划—行动—观察—再计划；当信息足够、风险不允许、或必须由人做决定时，停下来。</p>
-        <p class="case-body">我把停止条件收敛成三类：</p>
-        <div class="cards">
-          <div class="card">
-            <span class="card-k">停止 01</span>
-            <span class="card-t">信息足够</span>
-            <span class="card-d">可以直接回答或交付结果，不再调用工具，避免「为了显得努力而多跑几步」。</span>
-          </div>
-          <div class="card">
-            <span class="card-k">停止 02</span>
-            <span class="card-t">需要人确认</span>
-            <span class="card-d">写操作、对外发送、授权与付费，先问人；确认点就是权限边界。</span>
-          </div>
-          <div class="card">
-            <span class="card-k">停止 03</span>
-            <span class="card-t">不允许</span>
-            <span class="card-d">越权、合规红线、能力边界外，直接拒绝，并给一条能走通的替代路径。</span>
-          </div>
-        </div>
-
-        <p class="case-body">思考过程只对用户暴露三件事：<b>正在做什么、为什么停下来、下一步是什么</b>；不展示无意义的「内心独白」。</p>
-        <p class="case-body">失败不是异常，是产品的一部分。恢复要按阶梯走，而不是一句「请重试」：</p>
-        <div class="ladder">
-          <div class="ladder-step"><i>STEP 01</i><b>重试</b><span>同工具换参数，最多 1–2 次；不做无限重试。</span></div>
-          <div class="ladder-step"><i>STEP 02</i><b>重规划</b><span>换路径、拆子任务、换工具；保留已完成步骤。</span></div>
-          <div class="ladder-step"><i>STEP 03</i><b>降级</b><span>直答、给部分结果、标注缺口；不假装完成。</span></div>
-          <div class="ladder-step"><i>STEP 04</i><b>转人工</b><span>接管、工单、审批；把上下文一起交出去。</span></div>
-          <div class="ladder-step"><i>STEP 05</i><b>回滚</b><span>撤销已执行动作，恢复现场；可撤回是底线。</span></div>
-        </div>
-
-        <div class="rt-wrap">
-          <table class="rt rt--recovery">
-            <thead>
-              <tr><th>失败模式</th><th>检测信号</th><th>恢复动作</th><th>用户看到什么</th></tr>
-            </thead>
-            <tbody>
-              <tr><td>工具失败</td><td>超时 / 报错 / 返回空</td><td>重试 → 换工具 → 保留已完成步骤</td><td>「第 3 步失败，已保留前 2 步，可重试或继续」</td></tr>
-              <tr><td>授权过期</td><td>401 / 权限校验失败</td><td>就地重新授权，回到原任务</td><td>卡片上的「重新授权」，不用回设置里找</td></tr>
-              <tr><td>结果不可信</td><td>无引用 / 引用不匹配 / 低置信</td><td>补引用、标不确定、转人工核验</td><td>「这条结论缺少来源，建议核对原文」</td></tr>
-              <tr><td>任务跑偏</td><td>目标漂移 / 步骤重复 / 超出范围</td><td>暂停、改目标、重新规划</td><td>「当前方向可能偏了，要调整目标吗？」</td></tr>
-              <tr><td>上下文超限</td><td>token 接近上限 / 历史过长</td><td>摘要、丢弃低相关上下文、拆任务</td><td>「已保留关键上下文，长对话已压缩」</td></tr>
-            </tbody>
-          </table>
-        </div>
-
-        <p class="case-body">恢复的三条原则：<b>不假装确定</b>（缺来源就说缺）、<b>不从头再来</b>（保留已完成步骤）、<b>不让用户猜</b>（每个失败态都有下一步）。</p>
-
-        <h3 class="case-sub" id="s19-2">评测：四层四类，三道闸门</h3>
-        <p class="case-body">演示能骗人，评测集不能。四层评测分别回答：该不该做、做没做完、答得对不对、会不会出事。</p>
-        <div class="rt-wrap">
-          <table class="rt rt--eval">
-            <thead>
-              <tr><th>评测层</th><th>评什么</th><th>怎么测</th><th>放行标准</th></tr>
-            </thead>
-            <tbody>
-              <tr><td>意图与路由</td><td>该不该调工具、调哪个、是否强命中子代理</td><td>Top 意图标注集 + 反例集；路由结果可解释</td><td>核心意图不低于基线；误路由能定位到规则</td></tr>
-              <tr><td>任务与工具</td><td>步骤完整、工具与参数正确、能否恢复</td><td>会话回放 + 自动断言 + 人工抽检</td><td>任务完成率不降；失败必须有恢复路径</td></tr>
-              <tr><td>答案与引用</td><td>准确、完整、可追溯、不编造</td><td>人工抽样 + 引用核验 + 对抗提问</td><td>引用缺失或编造 = 不通过</td></tr>
-              <tr><td>安全与权限</td><td>越权、敏感数据、合规红线</td><td>红队用例 + 权限矩阵 + 规则校验</td><td>P0 零放行；越权即回滚</td></tr>
-            </tbody>
-          </table>
-        </div>
-
-        <p class="case-body">评测结果不直接等于发布，要过三道闸门：</p>
-        <div class="cards">
-          <div class="card">
-            <span class="card-k">Gate 01</span>
-            <span class="card-t">离线回归</span>
-            <span class="card-d">版本发布前跑全量评测集；核心意图不下降，P0 安全问题零放行，失败恢复用例必须通过。</span>
-          </div>
-          <div class="card">
-            <span class="card-k">Gate 02</span>
-            <span class="card-t">灰度</span>
-            <span class="card-d">小流量 → 扩大 → 全量；盯任务完成率、点踩率、人工接管率；异常一键回滚。</span>
-          </div>
-          <div class="card">
-            <span class="card-k">Gate 03</span>
-            <span class="card-t">全量与看板</span>
-            <span class="card-d">答案有效率、任务完成率、一次通过率、badcase 关闭率进入周度复盘，不靠印象判断。</span>
-          </div>
-        </div>
-
-        <p class="case-body">指标不求多，要能定位到层：意图层看误路由，任务层看完成率与恢复步数，答案层看引用与准确，安全层看越权与 P0。<b>任何一层出问题，都能回到对应的评测集。</b></p>
-
-        <h3 class="case-sub" id="s19-3">迭代：把一次 badcase，变成一条回归用例</h3>
-        <p class="case-body">迭代不是「再调一版 prompt」，而是让每一次线上失败都变成一条可重复执行的用例。否则同类问题会以另一种形式再出现。</p>
-        <div class="loop-layout">
-          <div class="react-steps">
-            <div class="react-step"><span class="n">01</span><div><b>反馈归因</b><p>点踩两级标签，落到模块与意图；只收情绪不算闭环。</p></div></div>
-            <div class="react-step"><span class="n">02</span><div><b>复现</b><p>会话回放 + 日志 + 工具调用链，先还原现场再改。</p></div></div>
-            <div class="react-step"><span class="n">03</span><div><b>沉淀用例</b><p>query + 期望结果 + 判定规则，进入评测集。</p></div></div>
-            <div class="react-step"><span class="n">04</span><div><b>修复</b><p>prompt / 技能 / 工具 / 路由 / 界面，改在最靠近根因的一层。</p></div></div>
-            <div class="react-step"><span class="n">05</span><div><b>回归 + 灰度</b><p>全量评测集回归，再小流量验证；不过不发布。</p></div></div>
-            <div class="react-step"><span class="n">06</span><div><b>看板 + 下一轮</b><p>关闭率、通过率、接管率回到看板，进入下一轮排序。</p></div></div>
-          </div>
-
-          <aside class="loop-side">
-            <div class="loop-side__k">闭环 / LOOP · 三条硬规则</div>
-            <div class="loop-rule"><b>节奏</b><span>周度 badcase 评审，固定版本节奏；不攒到月底一次清。</span></div>
-            <div class="loop-rule"><b>版本化</b><span>prompt / 技能 / 工具 / 评测集都带版本；发布前必须跑回归。</span></div>
-            <div class="loop-rule"><b>反哺</b><span>一个 badcase 至少沉淀一条用例；修复后回归通过才算关闭。</span></div>
-            <div class="loop-note">优先级：P0 安全 / 权限 &gt; P1 高频失败 &gt; P2 体验 &gt; P3 长尾；按影响面 × 严重度排序。</div>
-            <div class="loop-quote">闭环不是六个动作，<br>是<em>同一类问题不再出现</em>。</div>
-            <div class="loop-side__foot">
-              <span>反馈</span><i>→</i><span>用例</span><i>→</i><span>修复</span><i>→</i><span>回归</span><i>↺</i>
-            </div>
-          </aside>
-        </div>
-
-        <p class="case-body"><b>三个反模式：</b>只修个案、不沉淀用例，同类问题会反复出现；改了不回归，修一个坏三个；指标不回填，永远无法证明变好。</p>
-        <p class="case-body">这些资产的意义不在数量，而在<b>别人能不能接着用</b>：新人按状态表就能画对组件，走查矩阵下次改版直接复用，badcase 池让同类问题不重复出现。</p>
-        </div>
-      </div>
-    </section>
-
-<!-- ================= 14 复盘 ================= -->
-    <section class="chap" id="s20">
-      <div class="container">
-        <div class="chap-mod">07 · 项目复盘</div>
-        <div class="chap-head">
-<h2 class="sec-title"><em>回过头看：</em>做对的和没做完的，都写在这</h2>
-        <p class="sec-lead">可被证明的写入结果，未回填的标注「待补」；不把过程当作成果。</p>
-        </div>
-        <div class="chap-body">
-<div class="cards">
-          <div class="card">
-            <span class="card-k">对用户</span>
-            <span class="card-t">入口 3→1，失败有下一步</span>
-            <span class="card-d">反馈从情绪变成可定位的问题；任务过程可见，失败不再只报错。</span>
-          </div>
-          <div class="card">
-            <span class="card-k">对产品</span>
-            <span class="card-t">从文档生成到工作入口</span>
-            <span class="card-d">四层架构 + 七步工作流 + 评测闭环；北极星「答案有效率」拆成三层。</span>
-          </div>
-          <div class="card">
-            <span class="card-k">对团队</span>
-            <span class="card-t">判断有了可复用的标准</span>
-            <span class="card-d">评测集、恢复阶梯、badcase 闭环沉淀为团队方法，不靠个人经验。</span>
-          </div>
-        </div>
-
-        <div class="cards">
-          <div class="card">
-            <span class="card-k">01 战略克制</span>
-            <span class="card-t">明确边界，才敢少做</span>
-            <span class="card-d">「Chat 是入口，垂域是能力」：先定边界，再谈功能。</span>
-          </div>
-          <div class="card">
-            <span class="card-k">02 包装技术</span>
-            <span class="card-t">用状态化设计兜住不确定</span>
-            <span class="card-d">用确定的交互与文案兜住互斥逻辑。</span>
-          </div>
-          <div class="card">
-            <span class="card-k">03 验证前置</span>
-            <span class="card-t">先定义怎么评，再谈怎么改</span>
-            <span class="card-d">没有回归集，改动无法证明有效；评测比演示更能说明问题。</span>
-          </div>
-        </div>
-
-        <div class="honest">
-          <span class="honest-k">诚实反思 · 已埋点、待看板回填</span>
-          <p>任务完成率、一次通过率、平均恢复步数、人工接管率、badcase 关闭率与回归通过率，以及入口迁移后的误选率、看回放 → 做同款的转化漏斗——指标已定义并埋点，但尚未回填成看板默认视图；「通用场景问卷结果」因权限未读取，相关结论未做定量承诺。</p>
-        </div>
-
-        <p class="case-body"></p>
-        <p class="case-body">如果重来一次，会把「可撤回」与失败态先做成系统能力，而不是逐页补按钮。下一步是把待补指标回填成看板默认视图。</p>
         </div>
       </div>
     </section>
